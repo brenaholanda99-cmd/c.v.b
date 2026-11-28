@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Resume": {
+      "title": "Resume",
+      "description": "Currículo brasileiro estruturado para jovens sem experiência profissional prévia.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID do usuário autenticado" },
+        "fullName": { "type": "string", "description": "Nome completo do candidato" },
+        "cityState": { "type": "string", "description": "Cidade e UF (ex: São Paulo - SP)" },
+        "neighborhood": { "type": "string", "description": "Bairro de residência" },
+        "phone": { "type": "string", "description": "Telefone ou WhatsApp" },
+        "email": { "type": "string", "description": "E-mail profissional" },
+        "linkedinUrl": { "type": "string", "description": "Link do LinkedIn ou portfólio" },
+        "targetRole": { "type": "string", "description": "Área ou vaga desejada" },
+        "objective": { "type": "string", "description": "Objetivo profissional" },
+        "educationLevel": { "type": "string", "description": "Nível de escolaridade" },
+        "institution": { "type": "string", "description": "Nome da escola ou faculdade" },
+        "graduationYear": { "type": "string", "description": "Ano de conclusão ou previsão" },
+        "projectsText": { "type": "string", "description": "Projetos escolares, voluntariado e atividades" },
+        "coursesText": { "type": "string", "description": "Cursos livres e certificados" },
+        "skills": { "type": "array", "description": "Lista de habilidades e competências (máximo 20)" },
+        "languagesText": { "type": "string", "description": "Idiomas e nível" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na criação" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na atualização" }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "cityState",
+        "neighborhood",
+        "phone",
+        "email",
+        "linkedinUrl",
+        "targetRole",
+        "objective",
+        "educationLevel",
+        "institution",
+        "graduationYear",
+        "projectsText",
+        "coursesText",
+        "skills",
+        "languagesText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidatura acompanhada pelo jovem em portais de emprego brasileiros.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID do usuário autenticado" },
+        "company": { "type": "string", "description": "Nome da empresa" },
+        "roleTitle": { "type": "string", "description": "Nome da vaga ou programa" },
+        "programType": {
+          "type": "string",
+          "enum": ["JOVEM_APRENDIZ", "ESTAGIO", "PRIMEIRO_EMPREGO", "TRAINEE"],
+          "description": "Tipo de programa no mercado brasileiro"
+        },
+        "platform": { "type": "string", "description": "Portal utilizado (CIEE, Nube, Gupy, etc.)" },
+        "status": {
+          "type": "string",
+          "enum": ["PESQUISANDO", "ENVIADO", "ENTREVISTA", "CONCLUIDO"],
+          "description": "Etapa atual da candidatura"
+        },
+        "notes": { "type": "string", "description": "Anotações sobre a vaga" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na criação" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na atualização" }
+      },
+      "required": [
+        "userId",
+        "company",
+        "roleTitle",
+        "programType",
+        "platform",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterviewNote": {
+      "title": "InterviewNote",
+      "description": "Rascunho de resposta e status de prática de uma pergunta de entrevista.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID do usuário autenticado" },
+        "questionKey": { "type": "string", "description": "Identificador da pergunta de entrevista" },
+        "answerDraft": { "type": "string", "description": "Rascunho pessoal de resposta" },
+        "practiced": { "type": "boolean", "description": "Indica se o usuário já praticou esta pergunta" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na criação" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na atualização" }
+      },
+      "required": ["userId", "questionKey", "answerDraft", "practiced", "createdAt", "updatedAt"]
+    },
+    "PrepChecklistItem": {
+      "title": "PrepChecklistItem",
+      "description": "Estado de conclusão de um item do checklist pré-entrevista.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID do usuário autenticado" },
+        "checklistKey": { "type": "string", "description": "Identificador do item do checklist" },
+        "completed": { "type": "boolean", "description": "Se o item foi concluído" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na criação" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp do servidor na atualização" }
+      },
+      "required": ["userId", "checklistKey", "completed", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/Resume" },
+      "description": "Currículo do usuário autenticado."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Candidaturas salvas e acompanhadas pelo usuário."
+    },
+    "/users/{userId}/interviewNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/InterviewNote" },
+      "description": "Rascunhos e progresso de prática nas perguntas de entrevista."
+    },
+    "/users/{userId}/prepChecklist/{itemId}": {
+      "schema": { "$ref": "#/entities/PrepChecklistItem" },
+      "description": "Checklist pré-entrevista do usuário."
+    }
+  }
+}

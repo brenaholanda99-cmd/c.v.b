@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Primeiro Passo</string>
+    <string name="auth_title">Seu primeiro emprego começa aqui</string>
+    <string name="auth_subtitle">Monte um currículo profissional para o mercado brasileiro do zero, descubra vagas de Jovem Aprendiz e Estágio e treine para sua entrevista.</string>
+    <string name="auth_sign_in_google">Entrar com Google</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_resume">Currículo</string>
+    <string name="nav_opportunities">Vagas</string>
+    <string name="nav_interview">Entrevista</string>
+    <string name="cd_hero_welcome">Ilustração de jovens dando o primeiro passo na carreira</string>
+    <string name="cd_interview_prep">Ilustração de preparação para entrevista de emprego</string>
+    <string name="cd_sign_out">Sair da conta</string>
+</resources>

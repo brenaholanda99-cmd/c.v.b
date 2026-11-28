@@ -1,0 +1,6 @@
+{
+  "name": "Primeiro Passo",
+  "description": "Crie seu primeiro currículo para o mercado brasileiro do zero, explore programas de estágio e jovem aprendiz e prepare-se para entrevistas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

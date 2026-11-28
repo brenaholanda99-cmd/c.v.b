@@ -1,0 +1,210 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Rede de segurança global: negar tudo por padrão
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidResume(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.fullName is string && data.fullName.size() <= 120 &&
+             data.cityState is string && data.cityState.size() <= 80 &&
+             data.neighborhood is string && data.neighborhood.size() <= 80 &&
+             data.phone is string && data.phone.size() <= 30 &&
+             data.email is string && data.email.size() <= 120 &&
+             data.linkedinUrl is string && data.linkedinUrl.size() <= 200 &&
+             data.targetRole is string && data.targetRole.size() <= 100 &&
+             data.objective is string && data.objective.size() <= 600 &&
+             data.educationLevel is string && data.educationLevel.size() <= 80 &&
+             data.institution is string && data.institution.size() <= 120 &&
+             data.graduationYear is string && data.graduationYear.size() <= 30 &&
+             data.projectsText is string && data.projectsText.size() <= 1200 &&
+             data.coursesText is string && data.coursesText.size() <= 1200 &&
+             data.skills is list && data.skills.size() <= 20 && (data.skills.size() == 0 || data.skills[0] is string) &&
+             data.languagesText is string && data.languagesText.size() <= 300;
+    }
+
+    function isValidJobApplication(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.company is string && data.company.size() >= 1 && data.company.size() <= 100 &&
+             data.roleTitle is string && data.roleTitle.size() >= 1 && data.roleTitle.size() <= 100 &&
+             data.programType in ['JOVEM_APRENDIZ', 'ESTAGIO', 'PRIMEIRO_EMPREGO', 'TRAINEE'] &&
+             data.platform is string && data.platform.size() <= 80 &&
+             data.status in ['PESQUISANDO', 'ENVIADO', 'ENTREVISTA', 'CONCLUIDO'] &&
+             data.notes is string && data.notes.size() <= 500;
+    }
+
+    function isValidInterviewNote(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.questionKey is string && data.questionKey.size() >= 1 && data.questionKey.size() <= 80 &&
+             data.answerDraft is string && data.answerDraft.size() <= 1500 &&
+             data.practiced is bool;
+    }
+
+    function isValidPrepChecklistItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.checklistKey is string && data.checklistKey.size() >= 1 && data.checklistKey.size() <= 80 &&
+             data.completed is bool;
+    }
+
+    match /users/{userId}/resumes/{resumeId} {
+      allow get: if isOwner(userId) && isValidId(resumeId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(resumeId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'fullName', 'cityState', 'neighborhood', 'phone',
+                         'email', 'linkedinUrl', 'targetRole', 'objective',
+                         'educationLevel', 'institution', 'graduationYear',
+                         'projectsText', 'coursesText', 'skills', 'languagesText',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fullName', 'cityState', 'neighborhood', 'phone',
+                         'email', 'linkedinUrl', 'targetRole', 'objective',
+                         'educationLevel', 'institution', 'graduationYear',
+                         'projectsText', 'coursesText', 'skills', 'languagesText',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidResume(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(resumeId) &&
+                       isValidResume(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'cityState', 'neighborhood', 'phone',
+                         'email', 'linkedinUrl', 'targetRole', 'objective',
+                         'educationLevel', 'institution', 'graduationYear',
+                         'projectsText', 'coursesText', 'skills', 'languagesText',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(resumeId);
+    }
+
+    match /users/{userId}/applications/{applicationId} {
+      allow get: if isOwner(userId) && isValidId(applicationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(applicationId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'company', 'roleTitle', 'programType',
+                         'platform', 'status', 'notes', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'company', 'roleTitle', 'programType',
+                         'platform', 'status', 'notes', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidJobApplication(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(applicationId) &&
+                       isValidJobApplication(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'company', 'roleTitle', 'programType', 'platform',
+                         'status', 'notes', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(applicationId);
+    }
+
+    match /users/{userId}/interviewNotes/{noteId} {
+      allow get: if isOwner(userId) && isValidId(noteId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'questionKey', 'answerDraft', 'practiced',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'questionKey', 'answerDraft', 'practiced',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidInterviewNote(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       isValidInterviewNote(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'questionKey', 'answerDraft', 'practiced', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+
+    match /users/{userId}/prepChecklist/{itemId} {
+      allow get: if isOwner(userId) && isValidId(itemId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(itemId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'checklistKey', 'completed',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'checklistKey', 'completed',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidPrepChecklistItem(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(itemId) &&
+                       isValidPrepChecklistItem(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'checklistKey', 'completed', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(itemId);
+    }
+  }
+}
