@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.BrazilianCareerCatalog
+import com.example.data.catalog.JobPortal
 import com.example.data.model.ApplicationStatus
 import com.example.data.model.JobApplication
 import com.example.data.model.ProgramType
@@ -133,9 +134,12 @@ fun OpportunitiesScreen(
           contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 92.dp),
           verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+          val jobPortals = BrazilianCareerCatalog.portals.filterNot { it.isCourses }
+          val coursePortals = BrazilianCareerCatalog.portals.filter { it.isCourses }
+
           item {
             Text(
-              text = "Portais confiáveis no Brasil",
+              text = "Portais de vagas confiáveis no Brasil",
               style = MaterialTheme.typography.titleMedium,
             )
             Text(
@@ -145,77 +149,37 @@ fun OpportunitiesScreen(
             )
           }
 
-          items(BrazilianCareerCatalog.portals, key = { it.name }) { portal ->
-            Card(
-              modifier = Modifier.fillMaxWidth(),
-              shape = RoundedCornerShape(18.dp),
-              colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            ) {
-              Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Row(
-                  modifier = Modifier.fillMaxWidth(),
-                  horizontalArrangement = Arrangement.SpaceBetween,
-                  verticalAlignment = Alignment.CenterVertically,
-                ) {
-                  Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                  ) {
-                    Icon(
-                      imageVector =
-                        if (portal.isCourses) Icons.Rounded.School else Icons.Rounded.WorkOutline,
-                      contentDescription = null,
-                      tint =
-                        if (portal.isCourses) MaterialTheme.colorScheme.tertiary
-                        else MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                      text = portal.name,
-                      style = MaterialTheme.typography.titleMedium,
-                    )
-                  }
-                  Surface(
-                    color =
-                      if (portal.isCourses) MaterialTheme.colorScheme.tertiaryContainer
-                      else MaterialTheme.colorScheme.primaryContainer,
-                    contentColor =
-                      if (portal.isCourses) MaterialTheme.colorScheme.onTertiaryContainer
-                      else MaterialTheme.colorScheme.onPrimaryContainer,
-                    shape = RoundedCornerShape(999.dp),
-                  ) {
-                    Text(
-                      text = portal.badge,
-                      style = MaterialTheme.typography.labelSmall,
-                      modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
-                  }
-                }
-                Text(
-                  text = portal.description,
-                  style = MaterialTheme.typography.bodyMedium,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(
-                  onClick = {
-                    val opened = ResumeExporter.openExternalUrl(context, portal.url)
-                    if (!opened) onShowFeedback("Nenhum navegador encontrado para abrir o link.")
-                  },
-                  shape = RoundedCornerShape(12.dp),
-                  modifier = Modifier.height(48.dp).testTag("open_portal_${portal.name}"),
-                ) {
-                  Text(if (portal.isCourses) "Acessar Cursos Grátis" else "Abrir Portal")
-                  Spacer(modifier = Modifier.size(6.dp))
-                  Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                  )
-                }
-              }
-            }
+          items(jobPortals, key = { it.name }) { portal ->
+            PortalCard(
+              portal = portal,
+              onOpen = {
+                val opened = ResumeExporter.openExternalUrl(context, portal.url)
+                if (!opened) onShowFeedback("Nenhum navegador encontrado para abrir o link.")
+              },
+            )
+          }
+
+          item {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+              text = "Cursos gratuitos para turbinar o currículo",
+              style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+              text = "Instituições brasileiras reconhecidas com certificados gratuitos para incluir no seu CV.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+
+          items(coursePortals, key = { it.name }) { portal ->
+            PortalCard(
+              portal = portal,
+              onOpen = {
+                val opened = ResumeExporter.openExternalUrl(context, portal.url)
+                if (!opened) onShowFeedback("Nenhum navegador encontrado para abrir o link.")
+              },
+            )
           }
 
           item {
@@ -528,4 +492,79 @@ private fun AddApplicationDialog(
       TextButton(onClick = onDismiss) { Text("Cancelar") }
     },
   )
+}
+
+@Composable
+private fun PortalCard(
+  portal: JobPortal,
+  onOpen: () -> Unit,
+) {
+  Card(
+    modifier = Modifier.fillMaxWidth(),
+    shape = RoundedCornerShape(18.dp),
+    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+  ) {
+    Column(
+      modifier = Modifier.padding(16.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Row(
+          modifier = Modifier.weight(1f),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Icon(
+            imageVector =
+              if (portal.isCourses) Icons.Rounded.School else Icons.Rounded.WorkOutline,
+            contentDescription = null,
+            tint =
+              if (portal.isCourses) MaterialTheme.colorScheme.tertiary
+              else MaterialTheme.colorScheme.primary,
+          )
+          Text(
+            text = portal.name,
+            style = MaterialTheme.typography.titleMedium,
+          )
+        }
+        Surface(
+          color =
+            if (portal.isCourses) MaterialTheme.colorScheme.tertiaryContainer
+            else MaterialTheme.colorScheme.primaryContainer,
+          contentColor =
+            if (portal.isCourses) MaterialTheme.colorScheme.onTertiaryContainer
+            else MaterialTheme.colorScheme.onPrimaryContainer,
+          shape = RoundedCornerShape(999.dp),
+        ) {
+          Text(
+            text = portal.badge,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+          )
+        }
+      }
+      Text(
+        text = portal.description,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      OutlinedButton(
+        onClick = onOpen,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.height(48.dp).testTag("open_portal_${portal.name}"),
+      ) {
+        Text(if (portal.isCourses) "Acessar Cursos Grátis" else "Abrir Portal")
+        Spacer(modifier = Modifier.size(6.dp))
+        Icon(
+          imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+          contentDescription = null,
+          modifier = Modifier.size(16.dp),
+        )
+      }
+    }
+  }
 }

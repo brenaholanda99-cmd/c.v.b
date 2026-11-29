@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Primeiro Passo — Currículo, Vagas e Entrevistas</title>
+  <style>
+    :root {
+      --primary: #0b6e4f;
+      --primary-hover: #095940;
+      --primary-container: #d2f4e5;
+      --on-primary-container: #002116;
+      --secondary: #1d3557;
+      --secondary-container: #d8e4f8;
+      --on-secondary-container: #0b1c34;
+      --tertiary: #b87314;
+      --tertiary-container: #ffe5be;
+      --on-tertiary-container: #331d00;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-variant: #e9f0ec;
+      --text: #161d1a;
+      --text-muted: #4a5751;
+      --border: #d3ddd7;
+      --danger-bg: #ffdad6;
+      --danger-text: #690005;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(11, 110, 79, 0.06);
+      --shadow-md: 0 8px 24px rgba(16, 24, 20, 0.08);
+      --nav-height: 68px;
+      --rail-width: 230px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar-rail {
+      display: none;
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 64px;
+      min-height: 48px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav {
+        display: none;
+      }
+
+      .sidebar-rail {
+        display: flex;
+        flex-direction: column;
+        width: var(--rail-width);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px 14px;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .rail-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 10px 18px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 8px;
+      }
+
+      .rail-brand-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: -0.3px;
+      }
+
+      .rail-brand-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .nav-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .main-content {
+        padding: 28px 28px 48px;
+      }
+    }
+
+    /* Typography & Common Blocks */
+    .page-header {
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .section-heading {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-soft {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0b6e4f 0%, #154d59 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+
+    .hero-art {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .hero-art {
+        display: block;
+      }
+    }
+
+    /* Progress Bar */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pill-percent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-variant);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .missing-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .missing-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-amber {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Stats Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 460px) {
+      .grid-2.responsive-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--primary);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 6px 0 2px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-subtle {
+      background: var(--surface-variant);
+      color: var(--text);
+    }
+
+    .btn-danger-icon {
+      background: transparent;
+      color: var(--text-muted);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-danger-icon:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-variant);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Form Controls (16px avoids iOS zoom) */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+    }
+
+    .chip.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-secondary {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .badge-amber {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Alerts */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .alert-info {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* A4 Paper Preview */
+    .a4-paper {
+      background: #ffffff;
+      color: #1a202c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      margin-top: 14px;
+    }
+
+    .a4-header {
+      border-bottom: 2.5px solid #0b6e4f;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .a4-name {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0b6e4f;
+    }
+
+    .a4-meta {
+      font-size: 13px;
+      color: #4a5568;
+      margin: 2px 0;
+    }
+
+    .a4-section {
+      margin-bottom: 15px;
+    }
+
+    .a4-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #1d3557;
+      border-bottom: 1px solid #cbd5e0;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+
+    .a4-role {
+      font-weight: 700;
+      color: #0b6e4f;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .a4-text {
+      font-size: 14px;
+      color: #2d3748;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    /* Accordion & Checklist */
+    .accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+    }
+
+    .accordion-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--surface-variant);
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 20, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #161d1a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Print A4 clean export */
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .sidebar-rail,
+      .bottom-nav,
+      .no-print,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .main-content {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .a4-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar-rail no-print" aria-label="Navegação principal">
+      <div class="rail-brand">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#0B6E4F" />
+          <path d="M11 28L18 21L22 24L29 14" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="29" cy="13" r="3.2" fill="#FFE5BE" />
+        </svg>
+        <div>
+          <div class="rail-brand-title">Primeiro Passo</div>
+          <div class="rail-brand-sub">1º Emprego • Brasil</div>
+        </div>
+      </div>
+      <button class="nav-btn active" data-tab="home" type="button"></button>
+      <button class="nav-btn" data-tab="resume" type="button"></button>
+      <button class="nav-btn" data-tab="opportunities" type="button"></button>
+      <button class="nav-btn" data-tab="interview" type="button"></button>
+    </aside>
+
+    <main id="app-root" class="main-content"></main>
+  </div>
+
+  <nav class="bottom-nav no-print" aria-label="Menu inferior">
+    <button class="nav-btn active" data-tab="home" type="button"></button>
+    <button class="nav-btn" data-tab="resume" type="button"></button>
+    <button class="nav-btn" data-tab="opportunities" type="button"></button>
+    <button class="nav-btn" data-tab="interview" type="button"></button>
+  </nav>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "primeiro_passo_web_v1";
+
+      const ICONS = {
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+        resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>',
+        opportunities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+        interview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+        external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+      };
+
+      const NAV_ITEMS = [
+        { id: "home", label: "Início", icon: ICONS.home },
+        { id: "resume", label: "Currículo", icon: ICONS.resume },
+        { id: "opportunities", label: "Vagas", icon: ICONS.opportunities },
+        { id: "interview", label: "Entrevista", icon: ICONS.interview }
+      ];
+
+      const CATALOG = {
+        educationOptions: [
+          "Ensino Médio — Cursando",
+          "Ensino Médio — Completo",
+          "Ensino Técnico — Cursando",
+          "Ensino Técnico — Completo",
+          "Ensino Superior — Cursando"
+        ],
+        objectiveTemplates: [
+          {
+            area: "Jovem Aprendiz",
+            targetRole: "Jovem Aprendiz Administrativo",
+            objectiveText: "Atuar como Jovem Aprendiz na área administrativa, contribuindo com organização, agilidade e dedicação enquanto desenvolvo minhas primeiras competências profissionais."
+          },
+          {
+            area: "Estágio Administrativo",
+            targetRole: "Estagiário(a) Administrativo / Escritório",
+            objectiveText: "Conquistar uma oportunidade de estágio para aplicar conhecimentos escolares/acadêmicos em rotinas administrativas, apoio ao atendimento e organização de documentos."
+          },
+          {
+            area: "Atendimento ao Cliente",
+            targetRole: "Atendente / Auxiliar de Atendimento",
+            objectiveText: "Integrar a equipe de atendimento ao cliente, utilizando comunicação clara, empatia e foco em resolver dúvidas com cordialidade e agilidade."
+          },
+          {
+            area: "Vendas e Varejo",
+            targetRole: "Auxiliar de Loja / Vendas",
+            objectiveText: "Iniciar minha trajetória profissional no varejo, apoiando na organização de loja, reposição de mercadorias e atendimento acolhedor aos clientes."
+          },
+          {
+            area: "Tecnologia e TI",
+            targetRole: "Estágio / Aprendiz em Tecnologia e Suporte",
+            objectiveText: "Atuar na área de Tecnologia e Suporte, contribuindo com facilidade para aprender novas ferramentas digitais, apoio técnico e resolução lógica de problemas."
+          },
+          {
+            area: "Logística e Operações",
+            targetRole: "Auxiliar de Logística / Estoque (1º Emprego)",
+            objectiveText: "Atuar como primeiro emprego na área de logística e estoque, colaborando com conferência, organização de materiais e trabalho em equipe com pontualidade."
+          }
+        ],
+        projectExamples: [
+          {
+            title: "Projeto Escolar / Feira de Ciências",
+            description: "Feira de Ciências Escolar (2024): Liderei a organização da apresentação em equipe de 4 pessoas, criei os slides no Canva e apresentei o projeto para visitantes."
+          },
+          {
+            title: "Grêmio ou Representante de Turma",
+            description: "Representante de Turma / Grêmio Estudantil: Atuei na comunicação entre alunos e coordenação, organizando cronogramas e eventos escolares."
+          },
+          {
+            title: "Voluntariado / Ação Comunitária",
+            description: "Voluntário em Campanha Solidária: Apoiei na arrecadação, triagem e organização de cestas básicas e atendimento às famílias do bairro."
+          },
+          {
+            title: "Apoio em Negócio Familiar",
+            description: "Apoio em Comércio Familiar: Auxiliei no atendimento via WhatsApp, organização do estoque e controle simples de pedidos e entregas."
+          }
+        ],
+        suggestedSkills: [
+          "Comunicação Clara",
+          "Organização",
+          "Trabalho em Equipe",
+          "Pacote Office Básico",
+          "Excel Básico",
+          "Google Workspace",
+          "Atendimento ao Público",
+          "Pontualidade",
+          "Proatividade",
+          "Canva / Design Básico",
+          "Digitação Ágil",
+          "Vontade de Aprender",
+          "Redes Sociais",
+          "Resolução de Problemas"
+        ],
+        portals: [
+          {
+            name: "CIEE",
+            badge: "Estágio e Aprendiz",
+            description: "Um dos maiores centros de integração do Brasil para vagas de Jovem Aprendiz e Estágio.",
+            url: "https://portal.ciee.org.br/",
+            isCourses: false
+          },
+          {
+            name: "Nube",
+            badge: "Estágio e Aprendiz",
+            description: "Milhares de vagas em todo o país para estudantes do Ensino Médio, Técnico e Superior.",
+            url: "https://www.nube.com.br/",
+            isCourses: false
+          },
+          {
+            name: "Gupy",
+            badge: "Grandes Empresas",
+            description: "Portal usado pelas maiores redes de varejo, bancos e indústrias do Brasil.",
+            url: "https://portal.gupy.io/",
+            isCourses: false
+          },
+          {
+            name: "Vagas.com",
+            badge: "1º Emprego",
+            description: "Busque filtrando por 'Jovem Aprendiz', 'Estágio' ou 'Sem experiência'.",
+            url: "https://www.vagas.com.br/",
+            isCourses: false
+          },
+          {
+            name: "InfoJobs",
+            badge: "Operacional e Loja",
+            description: "Forte presença em vagas de atendimento, auxiliar administrativo e comércio.",
+            url: "https://www.infojobs.com.br/",
+            isCourses: false
+          },
+          {
+            name: "Emprega Brasil (Gov)",
+            badge: "SINE Oficial",
+            description: "Portal público oficial do Ministério do Trabalho com vagas presenciais via SINE.",
+            url: "https://empregabrasil.mte.gov.br/",
+            isCourses: false
+          },
+          {
+            name: "Senac (Cursos Gratuitos - PSG)",
+            badge: "Cursos Grátis",
+            description: "Programa Senac de Gratuidade com cursos livres e técnicos com certificado nacional (selecione seu estado no site).",
+            url: "https://www.senac.br/",
+            isCourses: true
+          },
+          {
+            name: "Escola Virtual Bradesco",
+            badge: "Cursos Grátis",
+            description: "Cursos gratuitos com certificado (Excel, Word, Comunicação, Finanças) para pôr no CV.",
+            url: "https://www.ev.org.br/",
+            isCourses: true
+          },
+          {
+            name: "Sebrae Cursos",
+            badge: "Cursos Grátis",
+            description: "Cursos gratuitos online sobre atendimento ao cliente, vendas e empreendedorismo.",
+            url: "https://sebrae.com.br/sites/PortalSebrae/cursosonline",
+            isCourses: true
+          }
+        ],
+        programGuides: [
+          {
+            title: "Jovem Aprendiz",
+            badge: "Lei 10.097/2000",
+            target: "14 a 24 anos • Cursando ou concluído Ensino Fundamental/Médio",
+            highlights: [
+              "Carteira assinada (CLT), FGTS, férias e 13º salário.",
+              "Jornada reduzida de 4h a 6h/dia para não atrapalhar os estudos.",
+              "Inclui curso de capacitação teórica gratuito pago pela empresa."
+            ]
+          },
+          {
+            title: "Estágio",
+            badge: "Lei 11.788/2008",
+            target: "A partir de 16 anos • Matrícula ativa em Ensino Médio, Técnico ou Faculdade",
+            highlights: [
+              "Bolsa-auxílio + auxílio-transporte obrigatórios em estágio não obrigatório.",
+              "Carga horária máxima de 6 horas por dia (30h semanais).",
+              "Recesso remunerado de 30 dias a cada 12 meses."
+            ]
+          },
+          {
+            title: "Primeiro Emprego CLT",
+            badge: "Vagas Júnior / Auxiliar",
+            target: "A partir de 18 anos • Vagas de entrada sem exigência de experiência",
+            highlights: [
+              "Procure termos como 'Auxiliar', 'Assistente Júnior', 'Atendente' ou 'Operador'.",
+              "Valorize cursos gratuitos recentes e pontualidade na entrevista.",
+              "Tenha Carteira de Trabalho Digital (app oficial Gov.br) ativa."
+            ]
+          }
+        ],
+        interviewQuestions: [
+          {
+            key: "q_about_you",
+            category: "Abertura",
+            question: "Fale um pouco sobre você.",
+            whatRecruitersLookFor: "Clareza na comunicação, postura positiva e resumo rápido de quem você é e o que busca.",
+            goldenTip: "Use a fórmula Presente + Experiência Escolar/Cursos + Futuro em até 60 segundos. Não conte toda a sua vida pessoal.",
+            sampleAnswer: "Olá! Tenho 18 anos, concluí o Ensino Médio recentemente e hoje estou fazendo cursos gratuitos de Excel e atendimento ao cliente. Na escola sempre participei da organização dos trabalhos em grupo, o que me ensinou a ter responsabilidade com prazos. Estou buscando minha primeira oportunidade como Jovem Aprendiz para aprender na prática e contribuir com a rotina da equipe."
+          },
+          {
+            key: "q_no_experience",
+            category: "Sem Experiência",
+            question: "Você ainda não tem experiência profissional. Por que devemos te contratar?",
+            whatRecruitersLookFor: "Atitude, vontade real de aprender e capacidade de conectar projetos escolares ou pessoais com o trabalho.",
+            goldenTip: "Transforme 'falta de experiência' em vantagem: você chega sem vícios, aprende rápido e tem muita energia para crescer.",
+            sampleAnswer: "Embora eu ainda não tenha carteira assinada, desenvolvi muita disciplina e organização nos projetos escolares e no apoio voluntário que fiz no meu bairro. Por ser minha primeira oportunidade, tenho total dedicação para aprender do jeito que a empresa trabalha e crescer junto com o time."
+          },
+          {
+            key: "q_why_company",
+            category: "Motivação",
+            question: "Por que você quer trabalhar nesta empresa?",
+            whatRecruitersLookFor: "Se você pesquisou o básico sobre a empresa ou só disparou currículo no escuro.",
+            goldenTip: "Antes da entrevista, olhe o site ou Instagram da empresa e cite algo específico: valores, produtos ou atendimento.",
+            sampleAnswer: "Pesquisei sobre a empresa e admirei muito como vocês investem na formação de jovens talentos e no atendimento próximo ao cliente. Acredito que começar minha carreira aqui vai me dar uma base sólida enquanto contribuo com minha organização e disposição."
+          },
+          {
+            key: "q_weakness",
+            category: "Autoconhecimento",
+            question: "Qual é o seu maior ponto a melhorar (ou defeito)?",
+            whatRecruitersLookFor: "Maturidade e honestidade, além de ver o que você já faz para melhorar.",
+            goldenTip: "Nunca diga 'sou perfeccionista demais'. Escolha algo real que não impeça a vaga e conte como está resolvendo.",
+            sampleAnswer: "Às vezes fico um pouco ansioso quando recebo várias tarefas ao mesmo tempo. Para melhorar isso, comecei a usar uma lista de prioridades no caderno e no celular, dividindo o que é urgente primeiro. Isso já me ajudou muito nos prazos da escola."
+          },
+          {
+            key: "q_teamwork",
+            category: "Comportamento",
+            question: "Como você lida com trabalho em equipe ou conflitos?",
+            whatRecruitersLookFor: "Respeito, escuta ativa e capacidade de colaborar sem gerar atritos.",
+            goldenTip: "Dê um exemplo real de trabalho em grupo da escola, esporte ou projeto comunitário.",
+            sampleAnswer: "Gosto muito de trabalhar em equipe porque cada pessoa traz uma habilidade diferente. Em um trabalho escolar grande, houve discordância sobre quem faria cada parte; sugeri listarmos os pontos fortes de cada colega e dividimos as tarefas de forma justa, e entregamos antes do prazo."
+          },
+          {
+            key: "q_future",
+            category: "Objetivos",
+            question: "Onde você se vê nos próximos 2 anos?",
+            whatRecruitersLookFor: "Vontade de continuar estudando e compromisso mínimo com a oportunidade.",
+            goldenTip: "Mostre que você quer aprender a função atual, fazer uma boa entrega e continuar se qualificando (curso técnico ou faculdade).",
+            sampleAnswer: "Nos próximos 2 anos quero estar dominando bem as rotinas da área onde eu começar, talvez já efetivado ou avançando para novos desafios aqui dentro, além de estar cursando um técnico ou graduação alinhado com a área."
+          },
+          {
+            key: "q_pressure",
+            category: "Rotina",
+            question: "O que você faz quando não sabe realizar uma tarefa?",
+            whatRecruitersLookFor: "Iniciativa, humildade para perguntar e cuidado para não errar por teimosia.",
+            goldenTip: "Mostre equilíbrio: primeiro tenta entender as instruções, anota as dúvidas e pede orientação com educação.",
+            sampleAnswer: "Primeiro eu releio as instruções com calma para ver se deixei algo passar. Se a dúvida continuar, anoto exatamente o que não entendi e pergunto para o gestor ou colega responsável antes de fazer errado, anotando a explicação para não precisar perguntar duas vezes."
+          },
+          {
+            key: "q_questions_for_us",
+            category: "Encerramento",
+            question: "Você tem alguma pergunta para nós?",
+            whatRecruitersLookFor: "Interesse genuíno pela vaga e proatividade.",
+            goldenTip: "Nunca responda apenas 'Não, nenhuma'. Pergunte sobre a rotina, aprendizado ou próximos passos!",
+            sampleAnswer: "Sim! Gostaria de saber como costuma ser a rotina de um jovem nos primeiros meses aqui e quais habilidades vocês mais valorizam em quem está começando."
+          }
+        ],
+        interviewTips: [
+          {
+            phase: "Antes",
+            title: "Preparação que passa confiança",
+            bullets: [
+              "Pesquise o ramo da empresa, o endereço exato ou o link da chamada de vídeo.",
+              "Chegue 10 a 15 minutos antes (no online, entre 5 min antes com câmera e microfone testados).",
+              "Vista roupa limpa, discreta e confortável (camisa ou camiseta sem estampas chamativas)."
+            ]
+          },
+          {
+            phase: "Durante",
+            title: "Postura e comunicação clara",
+            bullets: [
+              "Cumprimente com sorriso, olhe nos olhos (ou para a câmera) e mantenha celular no silencioso.",
+              "Fale com calma, sem gírias excessivas, e valorize seus cursos e projetos escolares.",
+              "Se ficar nervoso, respire fundo — recrutadores sabem que é sua primeira entrevista."
+            ]
+          },
+          {
+            phase: "Depois",
+            title: "Finalização e alerta anti-golpe",
+            bullets: [
+              "Agradeça pelo tempo no fim da conversa e pergunte qual é o prazo de retorno.",
+              "ALERTA BRASIL: Nenhuma empresa séria cobra taxa para exame admissional, uniforme ou curso obrigatório para contratar!"
+            ]
+          }
+        ],
+        checklistPrompts: [
+          { key: "chk_company", title: "Pesquisei o básico sobre a empresa", subtitle: "Site, redes sociais e o que a empresa faz." },
+          { key: "chk_resume", title: "Revisei meu currículo e dados de contato", subtitle: "Telefone com WhatsApp e e-mail sem erros." },
+          { key: "chk_docs", title: "Separei documentos básicos", subtitle: "RG, CPF e Carteira de Trabalho Digital (app Gov.br) ativa." },
+          { key: "chk_tech", title: "Testei câmera, áudio e internet (se online)", subtitle: "Ambiente silencioso e bem iluminado." },
+          { key: "chk_clothes", title: "Separei uma roupa limpa e adequada", subtitle: "Visual simples, alinhado e confortável." },
+          { key: "chk_route", title: "Planejei o trajeto com 15 min de folga", subtitle: "Tempo de ônibus/metrô calculado antes." }
+        ],
+        programTypes: [
+          { id: "JOVEM_APRENDIZ", label: "Jovem Aprendiz" },
+          { id: "ESTAGIO", label: "Estágio" },
+          { id: "PRIMEIRO_EMPREGO", label: "Primeiro Emprego CLT" },
+          { id: "TRAINEE", label: "Trainee" }
+        ],
+        statusOrder: [
+          { id: "PESQUISANDO", label: "Pesquisando" },
+          { id: "ENVIADO", label: "Currículo enviado" },
+          { id: "ENTREVISTA", label: "Entrevista" },
+          { id: "CONCLUIDO", label: "Retorno recebido" }
+        ]
+      };
+
+      const defaultState = () => ({
+        resume: {
+          fullName: "",
+          cityState: "",
+          neighborhood: "",
+          phone: "",
+          email: "",
+          linkedinUrl: "",
+          targetRole: "",
+          objective: "",
+          educationLevel: "Ensino Médio — Cursando",
+          institution: "",
+          graduationYear: "",
+          projectsText: "",
+          coursesText: "",
+          skills: [],
+          languagesText: ""
+        },
+        applications: [],
+        interviewNotes: {},
+        checklist: {}
+      });
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            resume: Object.assign(base.resume, parsed.resume || {}),
+            applications: Array.isArray(parsed.applications) ? parsed.applications : [],
+            interviewNotes: parsed.interviewNotes && typeof parsed.interviewNotes === "object" ? parsed.interviewNotes : {},
+            checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {}
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let ui = {
+        activeTab: "home",
+        resumeSubTab: "edit",
+        oppsSubTab: "portals",
+        interviewSubTab: "questions",
+        expandedQuestion: CATALOG.interviewQuestions[0].key
+      };
+
+      function persistState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Fallback silencioso caso o navegador bloqueie localStorage em file://
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function computeCompleteness(r) {
+        const checks = [
+          [Boolean(r.fullName.trim() && r.phone.trim() && r.cityState.trim()), "Complete nome, cidade/UF e WhatsApp"],
+          [Boolean(r.objective.trim()), "Defina seu objetivo profissional"],
+          [Boolean(r.educationLevel.trim() && r.institution.trim()), "Informe escolaridade e escola/faculdade"],
+          [Boolean(r.projectsText.trim()), "Adicione projetos escolares, monitoria ou voluntariado"],
+          [Boolean(r.coursesText.trim()), "Inclua cursos livres ou certificados"],
+          [Array.isArray(r.skills) && r.skills.length > 0, "Selecione ao menos 3 habilidades"]
+        ];
+        const done = checks.filter((c) => c[0]).length;
+        const missing = checks.filter((c) => !c[0]).map((c) => c[1]);
+        return {
+          percentage: Math.round((done * 100) / checks.length),
+          completedCount: done,
+          totalCount: checks.length,
+          missingTips: missing
+        };
+      }
+
+      function formatResumePlainText(r) {
+        const lines = [];
+        lines.push((r.fullName.trim() || "SEU NOME COMPLETO").toUpperCase());
+        const loc = [r.neighborhood.trim(), r.cityState.trim()].filter(Boolean).join(", ");
+        if (loc) lines.push(loc);
+        const contacts = [r.phone.trim(), r.email.trim(), r.linkedinUrl.trim()].filter(Boolean);
+        if (contacts.length) lines.push(contacts.join(" | "));
+        lines.push("");
+
+        if (r.targetRole.trim() || r.objective.trim()) {
+          lines.push("OBJETIVO PROFISSIONAL");
+          if (r.targetRole.trim()) lines.push("Área desejada: " + r.targetRole.trim());
+          if (r.objective.trim()) lines.push(r.objective.trim());
+          lines.push("");
+        }
+
+        if (r.educationLevel.trim() || r.institution.trim()) {
+          lines.push("FORMAÇÃO ACADÊMICA");
+          lines.push([r.educationLevel.trim(), r.institution.trim(), r.graduationYear.trim()].filter(Boolean).join(" — "));
+          lines.push("");
+        }
+
+        if (r.projectsText.trim()) {
+          lines.push("PROJETOS E ATIVIDADES");
+          lines.push(r.projectsText.trim());
+          lines.push("");
+        }
+
+        if (r.coursesText.trim()) {
+          lines.push("CURSOS COMPLEMENTARES");
+          lines.push(r.coursesText.trim());
+          lines.push("");
+        }
+
+        if (r.skills && r.skills.length) {
+          lines.push("HABILIDADES E COMPETÊNCIAS");
+          lines.push(r.skills.join(" • "));
+          lines.push("");
+        }
+
+        if (r.languagesText.trim()) {
+          lines.push("IDIOMAS");
+          lines.push(r.languagesText.trim());
+        }
+
+        return lines.join("\n");
+      }
+
+      function renderNav() {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          const id = btn.getAttribute("data-tab");
+          const item = NAV_ITEMS.find((n) => n.id === id);
+          if (!item) return;
+          btn.innerHTML = item.icon + "<span>" + item.label + "</span>";
+          btn.classList.toggle("active", ui.activeTab === id);
+        });
+      }
+
+      function renderHome() {
+        const comp = computeCompleteness(state.resume);
+        const appsCount = state.applications.length;
+        const practicedCount = Object.values(state.interviewNotes).filter((n) => n && n.practiced).length;
+        const totalQuestions = CATALOG.interviewQuestions.length;
+        const firstName = state.resume.fullName.trim().split(" ")[0] || "Jovem";
+
+        return `
+          <div class="page-header">
+            <h1 class="page-title">Olá, ${esc(firstName)}!</h1>
+            <p class="page-subtitle">Sua jornada rumo ao primeiro emprego no Brasil.</p>
+          </div>
+
+          <div class="hero-banner">
+            <div>
+              <span class="hero-badge">PRIMEIRO EMPREGO • BRASIL</span>
+              <h2>Sem experiência? Aqui você começa certo.</h2>
+              <p>Monte seu currículo no padrão brasileiro, encontre vagas reais e treine suas respostas de entrevista.</p>
+            </div>
+            <svg class="hero-art" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <rect x="14" y="16" width="92" height="88" rx="20" fill="rgba(255,255,255,0.14)"/>
+              <rect x="28" y="30" width="44" height="58" rx="8" fill="#FFFFFF"/>
+              <rect x="36" y="40" width="28" height="5" rx="2.5" fill="#0B6E4F"/>
+              <rect x="36" y="51" width="22" height="4" rx="2" fill="#B7E4D3"/>
+              <rect x="36" y="60" width="26" height="4" rx="2" fill="#B7E4D3"/>
+              <rect x="36" y="69" width="18" height="4" rx="2" fill="#B7E4D3"/>
+              <circle cx="84" cy="40" r="14" fill="#FFE5BE"/>
+              <path d="M78 40l4 4 8-8" stroke="#0B6E4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="progress-row">
+              <div>
+                <div style="font-size:18px;font-weight:800;">Seu Primeiro Currículo</div>
+                <div style="font-size:13px;color:var(--text-muted);">
+                  ${comp.percentage === 100
+                    ? "Pronto! Exporte em PDF e envie nas vagas."
+                    : `${comp.completedCount} de ${comp.totalCount} seções preenchidas`}
+                </div>
+              </div>
+              <span class="pill-percent">${comp.percentage}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${comp.percentage}%"></div>
+            </div>
+            ${comp.missingTips.length > 0 ? `
+              <ul class="missing-list">
+                ${comp.missingTips.slice(0, 3).map((tip) => `<li><span class="dot-amber"></span><span>${esc(tip)}</span></li>`).join("")}
+              </ul>
+            ` : `
+              <p style="font-size:13px;font-weight:700;color:var(--primary);margin:0 0 14px;">Currículo completo e adequado ao padrão brasileiro!</p>
+            `}
+            <button class="btn btn-primary btn-block" data-action="go-resume" type="button">
+              ${comp.percentage === 0 ? "Criar meu currículo do zero" : "Continuar editando e ver PDF"}
+            </button>
+          </div>
+
+          <div class="grid-2">
+            <button class="stat-card" data-action="go-opportunities" type="button">
+              <span class="badge badge-secondary">Vagas</span>
+              <div class="stat-value">${appsCount}</div>
+              <div class="stat-label">Candidaturas salvas</div>
+            </button>
+            <button class="stat-card" data-action="go-interview" type="button">
+              <span class="badge badge-amber">Treino</span>
+              <div class="stat-value">${practicedCount}/${totalQuestions}</div>
+              <div class="stat-label">Perguntas treinadas</div>
+            </button>
+          </div>
+
+          <h2 class="section-heading">Roteiro para sua 1ª oportunidade</h2>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span class="badge badge-amber">1</span>
+              <strong style="font-size:15.5px;">Monte um currículo limpo (1 página)</strong>
+            </div>
+            <p class="section-desc" style="margin-bottom:12px;">No Brasil, recrutadores preferem currículo objetivo: sem foto, sem CPF/RG, destacando escola, cursos gratuitos e projetos.</p>
+            <button class="btn btn-outline" data-action="go-resume" type="button">Abrir Construtor</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span class="badge badge-amber">2</span>
+              <strong style="font-size:15.5px;">Candidate-se nos portais certos</strong>
+            </div>
+            <p class="section-desc" style="margin-bottom:12px;">Explore CIEE, Nube, Gupy, Vagas.com e cursos gratuitos com certificado do Senac, Bradesco e Sebrae.</p>
+            <button class="btn btn-outline" data-action="go-opportunities" type="button">Explorar Portais</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span class="badge badge-amber">3</span>
+              <strong style="font-size:15.5px;">Treine respostas antes da entrevista</strong>
+            </div>
+            <p class="section-desc" style="margin-bottom:12px;">Prepare sua fala para "Você não tem experiência, por que te contratar?" e evite golpes de taxas falsas.</p>
+            <button class="btn btn-outline" data-action="go-interview" type="button">Praticar Entrevista</button>
+          </div>
+        `;
+      }
+
+      function renderResume() {
+        const r = state.resume;
+        const isEdit = ui.resumeSubTab === "edit";
+
+        const header = `
+          <div class="page-header no-print">
+            <h1 class="page-title">Construtor de Currículo</h1>
+            <p class="page-subtitle">Salvamento automático no seu aparelho. Sem necessidade de conta.</p>
+          </div>
+          <div class="segmented no-print">
+            <button class="seg-btn ${isEdit ? "active" : ""}" data-resume-tab="edit" type="button">Preencher do Zero</button>
+            <button class="seg-btn ${!isEdit ? "active" : ""}" data-resume-tab="preview" type="button">Prévia A4 &amp; PDF</button>
+          </div>
+        `;
+
+        if (isEdit) {
+          return header + `
+            <div class="alert alert-info">
+              <span><strong>Padrão Brasil (LGPD):</strong> Não coloque CPF, RG, endereço com número da casa ou foto — apenas bairro, cidade/UF, WhatsApp e e-mail.</span>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 12px;color:var(--primary);font-size:16px;">1. Dados Pessoais</h3>
+              <div class="field">
+                <label for="f-fullName">Nome completo</label>
+                <input id="f-fullName" class="input" data-resume-field="fullName" maxlength="120" value="${esc(r.fullName)}" placeholder="Ex: Lucas Ferreira da Silva" />
+              </div>
+              <div class="grid-2 responsive-stack">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="f-cityState">Cidade - UF</label>
+                  <input id="f-cityState" class="input" data-resume-field="cityState" maxlength="80" value="${esc(r.cityState)}" placeholder="Ex: Recife - PE" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="f-neighborhood">Bairro</label>
+                  <input id="f-neighborhood" class="input" data-resume-field="neighborhood" maxlength="80" value="${esc(r.neighborhood)}" placeholder="Ex: Boa Viagem" />
+                </div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label for="f-phone">Telefone / WhatsApp</label>
+                <input id="f-phone" class="input" data-resume-field="phone" maxlength="30" value="${esc(r.phone)}" placeholder="Ex: (11) 98765-4321" />
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail profissional</label>
+                <input id="f-email" class="input" type="email" data-resume-field="email" maxlength="120" value="${esc(r.email)}" placeholder="Ex: lucas.ferreira@email.com" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="f-linkedin">LinkedIn ou Portfólio (opcional)</label>
+                <input id="f-linkedin" class="input" data-resume-field="linkedinUrl" maxlength="200" value="${esc(r.linkedinUrl)}" placeholder="Ex: linkedin.com/in/seunome" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px;color:var(--primary);font-size:16px;">2. Objetivo Profissional</h3>
+              <p class="section-desc">Toque em uma área para preencher uma frase pronta e adaptável:</p>
+              <div class="chip-wrap">
+                ${CATALOG.objectiveTemplates.map((t, idx) => `
+                  <button class="chip" type="button" data-objective-idx="${idx}">${esc(t.area)}</button>
+                `).join("")}
+              </div>
+              <div class="field">
+                <label for="f-targetRole">Vaga ou área desejada</label>
+                <input id="f-targetRole" class="input" data-resume-field="targetRole" maxlength="100" value="${esc(r.targetRole)}" placeholder="Ex: Jovem Aprendiz Administrativo" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="f-objective">Objetivo em 2 a 3 linhas</label>
+                <textarea id="f-objective" class="textarea" data-resume-field="objective" maxlength="600" placeholder="Descreva a área desejada e sua disposição para aprender...">${esc(r.objective)}</textarea>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px;color:var(--primary);font-size:16px;">3. Formação Acadêmica</h3>
+              <p class="section-desc">Escolaridade atual:</p>
+              <div class="chip-wrap">
+                ${CATALOG.educationOptions.map((opt) => `
+                  <button class="chip ${r.educationLevel === opt ? "selected" : ""}" type="button" data-education="${esc(opt)}">${esc(opt)}</button>
+                `).join("")}
+              </div>
+              <div class="field">
+                <label for="f-institution">Nome da escola, ETEC, SENAI, SENAC ou faculdade</label>
+                <input id="f-institution" class="input" data-resume-field="institution" maxlength="120" value="${esc(r.institution)}" placeholder="Ex: E.E. Machado de Assis" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="f-gradYear">Ano de conclusão ou previsão</label>
+                <input id="f-gradYear" class="input" data-resume-field="graduationYear" maxlength="30" value="${esc(r.graduationYear)}" placeholder="Ex: Previsão dez/2026 ou Concluído 2025" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 8px;color:var(--primary);font-size:16px;">4. Sem Experiência? Projetos &amp; Voluntariado</h3>
+              <p class="section-desc">Recrutadores valorizam iniciativa fora da carteira assinada. Toque para adicionar um modelo:</p>
+              <div class="chip-wrap">
+                ${CATALOG.projectExamples.map((ex, idx) => `
+                  <button class="chip" type="button" data-project-idx="${idx}">+ ${esc(ex.title)}</button>
+                `).join("")}
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="f-projects">Projetos escolares, grêmio, voluntariado ou freelas</label>
+                <textarea id="f-projects" class="textarea" data-resume-field="projectsText" maxlength="1200" placeholder="Conte sua participação em feiras escolares, ações sociais ou ajuda em comércio...">${esc(r.projectsText)}</textarea>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 10px;color:var(--primary);font-size:16px;">5. Cursos, Habilidades e Idiomas</h3>
+              <div class="field">
+                <label for="f-courses">Cursos livres e certificados</label>
+                <textarea id="f-courses" class="textarea" data-resume-field="coursesText" maxlength="1200" placeholder="Ex: Excel Básico — Fundação Bradesco (20h, 2025)&#10;Atendimento ao Cliente — Senac PSG">${esc(r.coursesText)}</textarea>
+              </div>
+              <p class="section-desc" style="margin-bottom:8px;">Selecione suas principais habilidades (até 20):</p>
+              <div class="chip-wrap">
+                ${CATALOG.suggestedSkills.map((sk) => `
+                  <button class="chip ${r.skills.includes(sk) ? "selected" : ""}" type="button" data-toggle-skill="${esc(sk)}">${r.skills.includes(sk) ? "✓ " : ""}${esc(sk)}</button>
+                `).join("")}
+                ${r.skills.filter((sk) => !CATALOG.suggestedSkills.includes(sk)).map((sk) => `
+                  <button class="chip selected" type="button" data-toggle-skill="${esc(sk)}">✓ ${esc(sk)}</button>
+                `).join("")}
+              </div>
+              <div class="field" style="display:flex;gap:8px;align-items:flex-end;">
+                <div style="flex:1;">
+                  <label for="f-custom-skill">Adicionar outra habilidade</label>
+                  <input id="f-custom-skill" class="input" maxlength="40" placeholder="Ex: Edição de Vídeo" />
+                </div>
+                <button class="btn btn-outline" type="button" data-action="add-custom-skill">Adicionar</button>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="f-languages">Idiomas (opcional)</label>
+                <input id="f-languages" class="input" data-resume-field="languagesText" maxlength="300" value="${esc(r.languagesText)}" placeholder="Ex: Inglês Básico (leitura)" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" data-action="save-explicit">Salvar Currículo</button>
+              <button class="btn btn-outline" type="button" data-resume-tab="preview">Ver Prévia A4</button>
+            </div>
+          `;
+        }
+
+        const loc = [r.neighborhood.trim(), r.cityState.trim()].filter(Boolean).join(", ");
+        const contacts = [r.phone.trim(), r.email.trim(), r.linkedinUrl.trim()].filter(Boolean).join("  •  ");
+        const eduLine = [r.educationLevel.trim(), r.institution.trim(), r.graduationYear.trim()].filter(Boolean).join(" — ");
+
+        return header + `
+          <div class="btn-row no-print">
+            <button class="btn btn-primary" type="button" data-action="print-pdf">Gerar PDF / Imprimir</button>
+            <button class="btn btn-outline" type="button" data-action="share-text">Copiar / Compartilhar Texto</button>
+          </div>
+
+          <article class="a4-paper" aria-label="Pré-visualização do currículo em formato A4">
+            <div class="a4-header">
+              <h2 class="a4-name">${esc(r.fullName.trim() || "Seu Nome Completo")}</h2>
+              ${loc ? `<div class="a4-meta">${esc(loc)}</div>` : ""}
+              ${contacts ? `<div class="a4-meta">${esc(contacts)}</div>` : ""}
+            </div>
+
+            ${(r.targetRole.trim() || r.objective.trim()) ? `
+              <div class="a4-section">
+                <div class="a4-section-title">Objetivo Profissional</div>
+                ${r.targetRole.trim() ? `<div class="a4-role">${esc(r.targetRole.trim())}</div>` : ""}
+                ${r.objective.trim() ? `<p class="a4-text">${esc(r.objective.trim())}</p>` : ""}
+              </div>
+            ` : ""}
+
+            ${eduLine ? `
+              <div class="a4-section">
+                <div class="a4-section-title">Formação Acadêmica</div>
+                <p class="a4-text">${esc(eduLine)}</p>
+              </div>
+            ` : ""}
+
+            ${r.projectsText.trim() ? `
+              <div class="a4-section">
+                <div class="a4-section-title">Projetos e Atividades</div>
+                <p class="a4-text">${esc(r.projectsText.trim())}</p>
+              </div>
+            ` : ""}
+
+            ${r.coursesText.trim() ? `
+              <div class="a4-section">
+                <div class="a4-section-title">Cursos Complementares</div>
+                <p class="a4-text">${esc(r.coursesText.trim())}</p>
+              </div>
+            ` : ""}
+
+            ${r.skills && r.skills.length ? `
+              <div class="a4-section">
+                <div class="a4-section-title">Habilidades e Competências</div>
+                <div class="chip-wrap" style="margin-bottom:0;">
+                  ${r.skills.map((s) => `<span class="badge badge-primary">${esc(s)}</span>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${r.languagesText.trim() ? `
+              <div class="a4-section" style="margin-bottom:0;">
+                <div class="a4-section-title">Idiomas</div>
+                <p class="a4-text">${esc(r.languagesText.trim())}</p>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }
+
+      function renderOpportunities() {
+        const isPortals = ui.oppsSubTab === "portals";
+        const jobPortals = CATALOG.portals.filter((p) => !p.isCourses);
+        const coursePortals = CATALOG.portals.filter((p) => p.isCourses);
+
+        const header = `
+          <div class="page-header">
+            <h1 class="page-title">Primeiras Oportunidades</h1>
+            <p class="page-subtitle">Portais confiáveis, cursos gratuitos com certificado e controle das suas vagas.</p>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn ${isPortals ? "active" : ""}" data-opps-tab="portals" type="button">Portais &amp; Cursos</button>
+            <button class="seg-btn ${!isPortals ? "active" : ""}" data-opps-tab="tracker" type="button">Minhas Candidaturas (${state.applications.length})</button>
+          </div>
+        `;
+
+        if (isPortals) {
+          const renderPortal = (p) => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                <strong style="font-size:16px;">${esc(p.name)}</strong>
+                <span class="badge ${p.isCourses ? "badge-amber" : "badge-primary"}">${esc(p.badge)}</span>
+              </div>
+              <p class="section-desc" style="margin-bottom:12px;">${esc(p.description)}</p>
+              <a class="btn btn-outline" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+                <span>${p.isCourses ? "Acessar Cursos Grátis" : "Abrir Portal"}</span>
+                ${ICONS.external}
+              </a>
+            </div>
+          `;
+
+          return header + `
+            <h2 class="section-heading" style="margin-top:4px;">Portais de vagas confiáveis no Brasil</h2>
+            <p class="section-desc">Busque vagas de Jovem Aprendiz, Estágio e Primeiro Emprego.</p>
+            ${jobPortals.map(renderPortal).join("")}
+
+            <h2 class="section-heading">Cursos gratuitos para turbinar o currículo</h2>
+            <p class="section-desc">Instituições brasileiras reconhecidas com certificados gratuitos para incluir no seu CV.</p>
+            ${coursePortals.map(renderPortal).join("")}
+
+            <h2 class="section-heading">Entenda os tipos de vaga no Brasil</h2>
+            ${CATALOG.programGuides.map((g) => `
+              <div class="card-soft">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+                  <strong style="font-size:16px;">${esc(g.title)}</strong>
+                  <span class="badge badge-secondary">${esc(g.badge)}</span>
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:8px;">${esc(g.target)}</div>
+                <ul class="missing-list" style="margin-bottom:0;">
+                  ${g.highlights.map((h) => `<li><span class="dot-amber" style="background:var(--primary);"></span><span>${esc(h)}</span></li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          `;
+        }
+
+        const appsHtml = state.applications.length === 0
+          ? `
+            <div class="card" style="text-align:center;padding:34px 20px;">
+              <strong style="display:block;font-size:16px;margin-bottom:6px;">Nenhuma candidatura salva ainda</strong>
+              <p class="section-desc" style="margin-bottom:16px;">Ao se inscrever em vagas no CIEE, Nube ou Gupy, registre aqui para acompanhar suas respostas e entrevistas.</p>
+              <button class="btn btn-primary" type="button" data-action="open-add-app">+ Registrar Candidatura</button>
+            </div>
+          `
+          : `
+            <div style="margin-bottom:14px;">
+              <button class="btn btn-primary btn-block" type="button" data-action="open-add-app">+ Nova Candidatura</button>
+            </div>
+            ${state.applications.map((app) => {
+              const progLabel = (CATALOG.programTypes.find((t) => t.id === app.programType) || CATALOG.programTypes[0]).label;
+              const statusObj = CATALOG.statusOrder.find((s) => s.id === app.status) || CATALOG.statusOrder[0];
+              return `
+                <div class="card">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                    <div>
+                      <strong style="font-size:16px;display:block;">${esc(app.roleTitle)}</strong>
+                      <span style="font-size:13px;color:var(--text-muted);">${esc([app.company, app.platform].filter(Boolean).join(" • "))}</span>
+                    </div>
+                    <button class="btn-danger-icon" type="button" data-delete-app="${esc(app.id)}" aria-label="Remover candidatura">
+                      ${ICONS.trash}
+                    </button>
+                  </div>
+                  <div class="chip-wrap" style="margin-top:10px;margin-bottom:${app.notes ? "8px" : "0"};">
+                    <span class="badge badge-secondary">${esc(progLabel)}</span>
+                    <button class="chip selected" type="button" data-cycle-app="${esc(app.id)}">
+                      ${esc(statusObj.label)} (toque para avançar)
+                    </button>
+                  </div>
+                  ${app.notes ? `<p class="section-desc" style="margin:0;">${esc(app.notes)}</p>` : ""}
+                </div>
+              `;
+            }).join("")}
+          `;
+
+        return header + appsHtml;
+      }
+
+      function renderInterview() {
+        const isQuestions = ui.interviewSubTab === "questions";
+        const practicedCount = Object.values(state.interviewNotes).filter((n) => n && n.practiced).length;
+
+        const header = `
+          <div class="page-header">
+            <h1 class="page-title">Dicas de Entrevista</h1>
+            <p class="page-subtitle">Prepare suas respostas para entrevistas presenciais ou online no Brasil.</p>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn ${isQuestions ? "active" : ""}" data-interview-tab="questions" type="button">Perguntas Reais</button>
+            <button class="seg-btn ${!isQuestions ? "active" : ""}" data-interview-tab="tips" type="button">Guia &amp; Checklist</button>
+          </div>
+        `;
+
+        if (isQuestions) {
+          return header + `
+            <p class="section-desc" style="font-weight:700;color:var(--text);">
+              Pratique suas respostas (${practicedCount} de ${CATALOG.interviewQuestions.length} treinadas)
+            </p>
+            ${CATALOG.interviewQuestions.map((q) => {
+              const saved = state.interviewNotes[q.key] || { answerDraft: "", practiced: false };
+              const expanded = ui.expandedQuestion === q.key;
+              return `
+                <div class="card">
+                  <button class="accordion-header" type="button" data-toggle-question="${esc(q.key)}">
+                    <div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                        <span class="badge badge-secondary">${esc(q.category)}</span>
+                        ${saved.practiced ? `<span class="badge badge-primary">✓ Treinada</span>` : ""}
+                      </div>
+                      <strong style="font-size:15.5px;">${esc(q.question)}</strong>
+                    </div>
+                    <span style="font-size:18px;font-weight:700;color:var(--text-muted);">${expanded ? "▲" : "▼"}</span>
+                  </button>
+                  ${expanded ? `
+                    <div class="accordion-body">
+                      <p class="section-desc"><strong>O que avaliam:</strong> ${esc(q.whatRecruitersLookFor)}</p>
+                      <div class="alert" style="background:var(--tertiary-container);color:var(--on-tertiary-container);margin-bottom:10px;">
+                        <span><strong>Dica de ouro:</strong> ${esc(q.goldenTip)}</span>
+                      </div>
+                      <div class="card-soft" style="margin-bottom:12px;">
+                        <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Modelo para você se inspirar:</div>
+                        <div style="font-size:13.5px;">"${esc(q.sampleAnswer)}"</div>
+                      </div>
+                      <div class="field">
+                        <label for="draft-${esc(q.key)}">Seu rascunho de resposta</label>
+                        <textarea id="draft-${esc(q.key)}" class="textarea" data-draft-key="${esc(q.key)}" maxlength="1500" placeholder="Adapte com a sua história e seus cursos...">${esc(saved.answerDraft || "")}</textarea>
+                      </div>
+                      <div class="btn-row">
+                        <button class="btn btn-outline" type="button" data-use-sample="${esc(q.key)}">Usar Modelo</button>
+                        <button class="btn btn-primary" type="button" data-save-note="${esc(q.key)}">${saved.practiced ? "Atualizar Treino" : "Salvar &amp; Treinar"}</button>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          `;
+        }
+
+        return header + `
+          <div class="alert alert-danger">
+            <div>
+              <strong>Alerta Anti-Golpe no Brasil</strong><br />
+              Vaga verdadeira NUNCA cobra taxa de inscrição, curso pago obrigatório, certificado ou exame admissional via Pix antes da contratação.
+            </div>
+          </div>
+
+          <h2 class="section-heading" style="margin-top:6px;">Checklist Pré-Entrevista</h2>
+          <div class="card">
+            ${CATALOG.checklistPrompts.map((item) => {
+              const checked = Boolean(state.checklist[item.key]);
+              return `
+                <label class="check-item">
+                  <input type="checkbox" data-checklist-key="${esc(item.key)}" ${checked ? "checked" : ""} />
+                  <div>
+                    <div style="font-size:14.5px;font-weight:700;">${esc(item.title)}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">${esc(item.subtitle)}</div>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+
+          <h2 class="section-heading">Guia Rápido por Etapa</h2>
+          ${CATALOG.interviewTips.map((tip) => `
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="badge badge-primary">${esc(tip.phase)}</span>
+                <strong style="font-size:15.5px;">${esc(tip.title)}</strong>
+              </div>
+              <ul class="missing-list" style="margin-bottom:0;">
+                ${tip.bullets.map((b) => `<li><span class="dot-amber" style="background:var(--primary);"></span><span>${esc(b)}</span></li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      function openAddApplicationModal() {
+        const modal = document.getElementById("modal-root");
+        modal.innerHTML = `
+          <div class="modal-panel">
+            <h2 style="margin:0 0 14px;font-size:19px;">Registrar Candidatura</h2>
+            <form id="add-app-form">
+              <div class="field">
+                <label for="m-company">Empresa *</label>
+                <input id="m-company" name="company" class="input" maxlength="100" required placeholder="Ex: Banco do Brasil, Renner" />
+              </div>
+              <div class="field">
+                <label for="m-role">Vaga ou programa *</label>
+                <input id="m-role" name="roleTitle" class="input" maxlength="100" required placeholder="Ex: Jovem Aprendiz Administrativo" />
+              </div>
+              <div class="field">
+                <label for="m-program">Tipo de vaga</label>
+                <select id="m-program" name="programType" class="select">
+                  ${CATALOG.programTypes.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label for="m-platform">Portal (CIEE, Nube, Gupy...)</label>
+                <input id="m-platform" name="platform" class="input" maxlength="80" value="CIEE" />
+              </div>
+              <div class="field">
+                <label for="m-notes">Observações (opcional)</label>
+                <textarea id="m-notes" name="notes" class="textarea" maxlength="500" placeholder="Link da vaga, salário, data da entrevista..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-subtle" type="button" data-action="close-modal">Cancelar</button>
+                <button class="btn btn-primary" type="submit">Salvar</button>
+              </div>
+            </form>
+          </div>
+        `;
+        modal.classList.remove("hidden");
+
+        document.getElementById("add-app-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const company = String(fd.get("company") || "").trim();
+          const roleTitle = String(fd.get("roleTitle") || "").trim();
+          if (!company || !roleTitle) return;
+          state.applications.unshift({
+            id: "app_" + Date.now(),
+            company,
+            roleTitle,
+            programType: String(fd.get("programType") || "JOVEM_APRENDIZ"),
+            platform: String(fd.get("platform") || "").trim(),
+            status: "ENVIADO",
+            notes: String(fd.get("notes") || "").trim()
+          });
+          persistState();
+          modal.classList.add("hidden");
+          ui.oppsSubTab = "tracker";
+          render();
+          showToast("Candidatura registrada!");
+        });
+      }
+
+      function render() {
+        renderNav();
+        const root = document.getElementById("app-root");
+        if (ui.activeTab === "home") root.innerHTML = renderHome();
+        else if (ui.activeTab === "resume") root.innerHTML = renderResume();
+        else if (ui.activeTab === "opportunities") root.innerHTML = renderOpportunities();
+        else root.innerHTML = renderInterview();
+      }
+
+      // Event Delegation
+      document.addEventListener("click", (e) => {
+        const navBtn = e.target.closest("[data-tab]");
+        if (navBtn) {
+          ui.activeTab = navBtn.getAttribute("data-tab");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          render();
+          return;
+        }
+
+        const actionEl = e.target.closest("[data-action]");
+        if (actionEl) {
+          const action = actionEl.getAttribute("data-action");
+          if (action === "go-resume") {
+            ui.activeTab = "resume";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
+          } else if (action === "go-opportunities") {
+            ui.activeTab = "opportunities";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
+          } else if (action === "go-interview") {
+            ui.activeTab = "interview";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
+          } else if (action === "save-explicit") {
+            persistState();
+            showToast("Currículo salvo no aparelho!");
+          } else if (action === "add-custom-skill") {
+            const inp = document.getElementById("f-custom-skill");
+            const val = inp ? inp.value.trim() : "";
+            if (val && !state.resume.skills.includes(val) && state.resume.skills.length < 20) {
+              state.resume.skills.push(val);
+              persistState();
+              render();
+              showToast("Habilidade adicionada!");
+            }
+          } else if (action === "print-pdf") {
+            persistState();
+            window.print();
+          } else if (action === "share-text") {
+            const text = formatResumePlainText(state.resume);
+            if (navigator.share) {
+              navigator.share({
+                title: "Currículo - " + (state.resume.fullName || "Primeiro Emprego"),
+                text
+              }).catch(() => {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text)
+                .then(() => showToast("Currículo copiado para enviar no WhatsApp ou e-mail!"))
+                .catch(() => showToast("Não foi possível copiar automaticamente."));
+            } else {
+              showToast("Use 'Gerar PDF / Imprimir' para salvar o arquivo.");
+            }
+          } else if (action === "open-add-app") {
+            openAddApplicationModal();
+          } else if (action === "close-modal") {
+            document.getElementById("modal-root").classList.add("hidden");
+          }
+          return;
+        }
+
+        const resumeTab = e.target.closest("[data-resume-tab]");
+        if (resumeTab) {
+          ui.resumeSubTab = resumeTab.getAttribute("data-resume-tab");
+          persistState();
+          render();
+          return;
+        }
+
+        const oppsTab = e.target.closest("[data-opps-tab]");
+        if (oppsTab) {
+          ui.oppsSubTab = oppsTab.getAttribute("data-opps-tab");
+          render();
+          return;
+        }
+
+        const interviewTab = e.target.closest("[data-interview-tab]");
+        if (interviewTab) {
+          ui.interviewSubTab = interviewTab.getAttribute("data-interview-tab");
+          render();
+          return;
+        }
+
+        const objChip = e.target.closest("[data-objective-idx]");
+        if (objChip) {
+          const idx = Number(objChip.getAttribute("data-objective-idx"));
+          const tpl = CATALOG.objectiveTemplates[idx];
+          if (tpl) {
+            state.resume.targetRole = tpl.targetRole;
+            state.resume.objective = tpl.objectiveText;
+            persistState();
+            render();
+            showToast("Objetivo preenchido!");
+          }
+          return;
+        }
+
+        const eduChip = e.target.closest("[data-education]");
+        if (eduChip) {
+          state.resume.educationLevel = eduChip.getAttribute("data-education");
+          persistState();
+          render();
+          return;
+        }
+
+        const projChip = e.target.closest("[data-project-idx]");
+        if (projChip) {
+          const idx = Number(projChip.getAttribute("data-project-idx"));
+          const ex = CATALOG.projectExamples[idx];
+          if (ex) {
+            const cur = state.resume.projectsText.trim();
+            state.resume.projectsText = (cur ? cur + "\n\n" + ex.description : ex.description).slice(0, 1200);
+            persistState();
+            render();
+            showToast("Exemplo adicionado!");
+          }
+          return;
+        }
+
+        const skillChip = e.target.closest("[data-toggle-skill]");
+        if (skillChip) {
+          const sk = skillChip.getAttribute("data-toggle-skill");
+          const exists = state.resume.skills.includes(sk);
+          if (exists) {
+            state.resume.skills = state.resume.skills.filter((s) => s !== sk);
+          } else if (state.resume.skills.length < 20) {
+            state.resume.skills.push(sk);
+          }
+          persistState();
+          render();
+          return;
+        }
+
+        const cycleApp = e.target.closest("[data-cycle-app]");
+        if (cycleApp) {
+          const id = cycleApp.getAttribute("data-cycle-app");
+          const app = state.applications.find((a) => a.id === id);
+          if (app) {
+            const idx = CATALOG.statusOrder.findIndex((s) => s.id === app.status);
+            const next = CATALOG.statusOrder[(idx + 1) % CATALOG.statusOrder.length];
+            app.status = next.id;
+            persistState();
+            render();
+            showToast("Status: " + next.label);
+          }
+          return;
+        }
+
+        const delApp = e.target.closest("[data-delete-app]");
+        if (delApp) {
+          const id = delApp.getAttribute("data-delete-app");
+          state.applications = state.applications.filter((a) => a.id !== id);
+          persistState();
+          render();
+          showToast("Candidatura removida.");
+          return;
+        }
+
+        const toggleQ = e.target.closest("[data-toggle-question]");
+        if (toggleQ) {
+          const key = toggleQ.getAttribute("data-toggle-question");
+          ui.expandedQuestion = ui.expandedQuestion === key ? null : key;
+          render();
+          return;
+        }
+
+        const useSample = e.target.closest("[data-use-sample]");
+        if (useSample) {
+          const key = useSample.getAttribute("data-use-sample");
+          const q = CATALOG.interviewQuestions.find((item) => item.key === key);
+          if (q) {
+            const prev = state.interviewNotes[key] || { practiced: false };
+            state.interviewNotes[key] = { answerDraft: q.sampleAnswer, practiced: Boolean(prev.practiced) };
+            persistState();
+            render();
+            showToast("Modelo copiado para o seu rascunho!");
+          }
+          return;
+        }
+
+        const saveNote = e.target.closest("[data-save-note]");
+        if (saveNote) {
+          const key = saveNote.getAttribute("data-save-note");
+          const ta = document.querySelector(`[data-draft-key="${key}"]`);
+          const text = ta ? ta.value.trim() : "";
+          state.interviewNotes[key] = { answerDraft: text, practiced: true };
+          persistState();
+          render();
+          showToast("Resposta salva e marcada como treinada!");
+          return;
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        const field = e.target.getAttribute && e.target.getAttribute("data-resume-field");
+        if (field) {
+          state.resume[field] = e.target.value;
+          persistState();
+          return;
+        }
+        const draftKey = e.target.getAttribute && e.target.getAttribute("data-draft-key");
+        if (draftKey) {
+          const prev = state.interviewNotes[draftKey] || { practiced: false };
+          state.interviewNotes[draftKey] = { answerDraft: e.target.value, practiced: Boolean(prev.practiced) };
+          persistState();
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const chkKey = e.target.getAttribute && e.target.getAttribute("data-checklist-key");
+        if (chkKey) {
+          state.checklist[chkKey] = Boolean(e.target.checked);
+          persistState();
+        }
+      });
+
+      document.getElementById("modal-root").addEventListener("click", (e) => {
+        if (e.target.id === "modal-root") {
+          e.target.classList.add("hidden");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -164,6 +164,13 @@ object BrazilianCareerCatalog {
       url = "https://empregabrasil.mte.gov.br/",
     ),
     JobPortal(
+      name = "Senac (Cursos Gratuitos - PSG)",
+      badge = "Cursos Grátis",
+      description = "Programa Senac de Gratuidade com cursos livres e técnicos com certificado nacional (selecione seu estado no site).",
+      url = "https://www.senac.br/",
+      isCourses = true,
+    ),
+    JobPortal(
       name = "Escola Virtual Bradesco",
       badge = "Cursos Grátis",
       description = "Cursos gratuitos com certificado (Excel, Word, Comunicação, Finanças) para pôr no CV.",
