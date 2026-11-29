@@ -1,4 +1,4 @@
-name: Publicar no GitHub Pages
+name: Publicar site
 
 on:
   push:
@@ -15,25 +15,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - name: Instalar dependencias
-        run: bun install
-      - name: Compilar
-        run: bunx vite build --base=/NOME-DO-REPOSITORIO/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Separar arquivos do site
+        run: |
+          mkdir site
+          cp index.html site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4ages@v4
