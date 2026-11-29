@@ -3,11 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#faf9f6" />
   <title>Primeiro Passo — Currículo, Vagas e Entrevistas</title>
+  <script>
+    (function () {
+      var THEME_KEY = "primeiro_passo_tema";
+      var choice = "auto";
+      try {
+        var saved = window.localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          choice = saved;
+        }
+      } catch (e) {}
+
+      var prefersDark = false;
+      try {
+        prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch (e) {}
+
+      var resolved = choice === "auto" ? (prefersDark ? "dark" : "light") : choice;
+      var root = document.documentElement;
+      root.setAttribute("data-theme", resolved);
+      root.setAttribute("data-theme-choice", choice);
+      var meta = document.getElementById("meta-theme-color");
+      if (meta) {
+        meta.setAttribute("content", resolved === "dark" ? "#0e1512" : "#faf9f6");
+      }
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
       --primary: #0b6e4f;
       --primary-hover: #095940;
+      --on-primary: #ffffff;
       --primary-container: #d2f4e5;
       --on-primary-container: #002116;
       --secondary: #1d3557;
@@ -22,15 +51,102 @@
       --text: #161d1a;
       --text-muted: #4a5751;
       --border: #d3ddd7;
+      --input-bg: #ffffff;
+      --input-text: #161d1a;
+      --input-border: #d3ddd7;
+      --chip-bg: #faf9f6;
+      --chip-text: #161d1a;
+      --chip-border: #d3ddd7;
+      --chip-selected-bg: #d2f4e5;
+      --chip-selected-text: #002116;
+      --chip-selected-border: #0b6e4f;
+      --seg-bg: #e9f0ec;
+      --seg-active-bg: #ffffff;
+      --seg-active-text: #0b6e4f;
+      --seg-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      --alert-info-bg: #d8e4f8;
+      --alert-info-text: #0b1c34;
+      --alert-warn-bg: #ffe5be;
+      --alert-warn-text: #331d00;
       --danger-bg: #ffdad6;
       --danger-text: #690005;
+      --hero-gradient: linear-gradient(135deg, #0b6e4f 0%, #154d59 100%);
+      --hero-text: #ffffff;
+      --hero-badge-bg: rgba(255, 255, 255, 0.18);
+      --bottom-nav-bg: rgba(255, 255, 255, 0.94);
+      --modal-backdrop: rgba(16, 24, 20, 0.55);
+      --modal-bg: #ffffff;
+      --toast-bg: #161d1a;
+      --toast-text: #ffffff;
+      --paper-bg: #ffffff;
+      --paper-text: #2d3748;
+      --paper-heading: #0b6e4f;
+      --paper-meta: #4a5568;
+      --paper-section-title: #1d3557;
+      --paper-divider: #cbd5e0;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(11, 110, 79, 0.06);
       --shadow-md: 0 8px 24px rgba(16, 24, 20, 0.08);
       --nav-height: 68px;
-      --rail-width: 230px;
+      --rail-width: 240px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --primary: #5cd6a3;
+      --primary-hover: #75e0b4;
+      --on-primary: #003826;
+      --primary-container: #0c4734;
+      --on-primary-container: #d2f4e5;
+      --secondary: #aac7ff;
+      --secondary-container: #1f395c;
+      --on-secondary-container: #d8e4f8;
+      --tertiary: #f6be6a;
+      --tertiary-container: #5c3900;
+      --on-tertiary-container: #ffe5be;
+      --bg: #0e1512;
+      --surface: #151f1b;
+      --surface-variant: #202d27;
+      --text: #e3ebe6;
+      --text-muted: #a6b7ae;
+      --border: #324139;
+      --input-bg: #111916;
+      --input-text: #e3ebe6;
+      --input-border: #37483f;
+      --chip-bg: #1a2621;
+      --chip-text: #e3ebe6;
+      --chip-border: #37483f;
+      --chip-selected-bg: #0c4734;
+      --chip-selected-text: #d2f4e5;
+      --chip-selected-border: #5cd6a3;
+      --seg-bg: #1c2823;
+      --seg-active-bg: #263730;
+      --seg-active-text: #5cd6a3;
+      --seg-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --alert-info-bg: #1b314f;
+      --alert-info-text: #d8e4f8;
+      --alert-warn-bg: #4e3103;
+      --alert-warn-text: #ffe5be;
+      --danger-bg: #5c191a;
+      --danger-text: #ffd6d4;
+      --hero-gradient: linear-gradient(135deg, #0b523b 0%, #123c47 100%);
+      --hero-text: #f3faf6;
+      --hero-badge-bg: rgba(255, 255, 255, 0.14);
+      --bottom-nav-bg: rgba(21, 31, 27, 0.94);
+      --modal-backdrop: rgba(0, 0, 0, 0.7);
+      --modal-bg: #18231e;
+      --toast-bg: #e3ebe6;
+      --toast-text: #0e1512;
+      --paper-bg: #ffffff;
+      --paper-text: #2d3748;
+      --paper-heading: #0b6e4f;
+      --paper-meta: #4a5568;
+      --paper-section-title: #1d3557;
+      --paper-divider: #cbd5e0;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
     * {
@@ -62,6 +178,73 @@
       display: none;
     }
 
+    .content-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mobile-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--bottom-nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mobile-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn {
+      appearance: none;
+      background: var(--surface-variant);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .theme-toggle-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
     .main-content {
       flex: 1;
       width: 100%;
@@ -75,7 +258,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--bottom-nav-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
@@ -117,7 +300,8 @@
     }
 
     @media (min-width: 768px) {
-      .bottom-nav {
+      .bottom-nav,
+      .mobile-topbar {
         display: none;
       }
 
@@ -164,6 +348,21 @@
         width: 100%;
         padding: 12px 14px;
         font-size: 14px;
+      }
+
+      .rail-footer {
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .rail-footer .theme-toggle-btn {
+        width: 100%;
+        justify-content: flex-start;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 13.5px;
       }
 
       .main-content {
@@ -221,8 +420,8 @@
     }
 
     .hero-banner {
-      background: linear-gradient(135deg, #0b6e4f 0%, #154d59 100%);
-      color: #ffffff;
+      background: var(--hero-gradient);
+      color: var(--hero-text);
       border-radius: var(--radius-lg);
       padding: 20px;
       display: flex;
@@ -236,8 +435,8 @@
 
     .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background: var(--hero-badge-bg);
+      color: var(--hero-text);
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
@@ -394,7 +593,7 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: var(--on-primary);
     }
 
     .btn-primary:hover {
@@ -409,6 +608,7 @@
 
     .btn-outline:hover {
       background: var(--primary-container);
+      color: var(--on-primary-container);
     }
 
     .btn-subtle {
@@ -453,7 +653,7 @@
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-variant);
+      background: var(--seg-bg);
       padding: 4px;
       border-radius: 14px;
       gap: 4px;
@@ -474,9 +674,9 @@
     }
 
     .seg-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      background: var(--seg-active-bg);
+      color: var(--seg-active-text);
+      box-shadow: var(--seg-active-shadow);
     }
 
     /* Form Controls (16px avoids iOS zoom) */
@@ -497,9 +697,9 @@
       font-size: 16px;
       padding: 12px 13px;
       border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
       outline: none;
       transition: border-color 0.16s ease;
     }
@@ -523,9 +723,9 @@
 
     .chip {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--chip-text);
       font-size: 13px;
       font-weight: 600;
       padding: 8px 12px;
@@ -540,9 +740,9 @@
     }
 
     .chip.selected {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
+      background: var(--chip-selected-bg);
+      color: var(--chip-selected-text);
+      border-color: var(--chip-selected-border);
     }
 
     .badge {
@@ -580,8 +780,13 @@
     }
 
     .alert-info {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
+      background: var(--alert-info-bg);
+      color: var(--alert-info-text);
+    }
+
+    .alert-warn {
+      background: var(--alert-warn-bg);
+      color: var(--alert-warn-text);
     }
 
     .alert-danger {
@@ -591,8 +796,8 @@
 
     /* A4 Paper Preview */
     .a4-paper {
-      background: #ffffff;
-      color: #1a202c;
+      background: var(--paper-bg);
+      color: var(--paper-text);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 26px 24px;
@@ -601,7 +806,7 @@
     }
 
     .a4-header {
-      border-bottom: 2.5px solid #0b6e4f;
+      border-bottom: 2.5px solid var(--paper-heading);
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
@@ -610,12 +815,12 @@
       margin: 0 0 4px;
       font-size: 22px;
       font-weight: 800;
-      color: #0b6e4f;
+      color: var(--paper-heading);
     }
 
     .a4-meta {
       font-size: 13px;
-      color: #4a5568;
+      color: var(--paper-meta);
       margin: 2px 0;
     }
 
@@ -628,22 +833,22 @@
       font-weight: 800;
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: #1d3557;
-      border-bottom: 1px solid #cbd5e0;
+      color: var(--paper-section-title);
+      border-bottom: 1px solid var(--paper-divider);
       padding-bottom: 4px;
       margin-bottom: 7px;
     }
 
     .a4-role {
       font-weight: 700;
-      color: #0b6e4f;
+      color: var(--paper-heading);
       margin-bottom: 4px;
       font-size: 14.5px;
     }
 
     .a4-text {
       font-size: 14px;
-      color: #2d3748;
+      color: var(--paper-text);
       white-space: pre-line;
       margin: 0;
     }
@@ -695,7 +900,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 24, 20, 0.55);
+      background: var(--modal-backdrop);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -704,7 +909,9 @@
     }
 
     .modal-panel {
-      background: var(--surface);
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
       width: 100%;
       max-width: 480px;
       border-radius: var(--radius-lg);
@@ -720,8 +927,8 @@
       left: 50%;
       bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      background: #161d1a;
-      color: #ffffff;
+      background: var(--toast-bg);
+      color: var(--toast-text);
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 13.5px;
@@ -757,8 +964,10 @@
       }
       body {
         background: #ffffff !important;
+        color: #1a202c !important;
       }
       .sidebar-rail,
+      .mobile-topbar,
       .bottom-nav,
       .no-print,
       .toast,
@@ -797,9 +1006,26 @@
       <button class="nav-btn" data-tab="resume" type="button"></button>
       <button class="nav-btn" data-tab="opportunities" type="button"></button>
       <button class="nav-btn" data-tab="interview" type="button"></button>
+      <div class="rail-footer">
+        <button class="theme-toggle-btn" data-action="cycle-theme" type="button" aria-label="Alternar tema"></button>
+      </div>
     </aside>
 
-    <main id="app-root" class="main-content"></main>
+    <div class="content-column">
+      <header class="mobile-topbar no-print">
+        <div class="mobile-brand">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0B6E4F" />
+            <path d="M11 28L18 21L22 24L29 14" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="29" cy="13" r="3.2" fill="#FFE5BE" />
+          </svg>
+          <span class="mobile-brand-name">Primeiro Passo</span>
+        </div>
+        <button class="theme-toggle-btn" data-action="cycle-theme" type="button" aria-label="Alternar tema"></button>
+      </header>
+
+      <main id="app-root" class="main-content"></main>
+    </div>
   </div>
 
   <nav class="bottom-nav no-print" aria-label="Menu inferior">
@@ -817,6 +1043,7 @@
       "use strict";
 
       const STORAGE_KEY = "primeiro_passo_web_v1";
+      const THEME_STORAGE_KEY = "primeiro_passo_tema";
 
       const ICONS = {
         home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -824,8 +1051,81 @@
         opportunities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
         interview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
         trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
-        external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+        external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        themeAuto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>',
+        themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+        themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>'
       };
+
+      const THEME_ORDER = ["auto", "light", "dark"];
+      const THEME_META = {
+        auto: { label: "Automático", icon: ICONS.themeAuto, nextLabel: "Claro" },
+        light: { label: "Claro", icon: ICONS.themeLight, nextLabel: "Escuro" },
+        dark: { label: "Escuro", icon: ICONS.themeDark, nextLabel: "Automático" }
+      };
+
+      function getSavedThemeChoice() {
+        try {
+          const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved === "auto" || saved === "light" || saved === "dark") {
+            return saved;
+          }
+        } catch (e) {}
+        return "auto";
+      }
+
+      function saveThemeChoice(choice) {
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, choice);
+        } catch (e) {}
+      }
+
+      function getSystemPrefersDark() {
+        try {
+          return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function applyTheme(choice) {
+        const resolved = choice === "auto" ? (getSystemPrefersDark() ? "dark" : "light") : choice;
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-choice", choice);
+        const meta = document.getElementById("meta-theme-color");
+        if (meta) {
+          meta.setAttribute("content", resolved === "dark" ? "#0e1512" : "#faf9f6");
+        }
+        renderThemeButtons(choice);
+      }
+
+      function renderThemeButtons(choice) {
+        const info = THEME_META[choice] || THEME_META.auto;
+        document.querySelectorAll('[data-action="cycle-theme"]').forEach((btn) => {
+          btn.innerHTML = info.icon + "<span>Tema: " + info.label + "</span>";
+          btn.setAttribute(
+            "aria-label",
+            "Tema atual: " + info.label + ". Toque para mudar para " + info.nextLabel
+          );
+          btn.setAttribute("title", "Tema atual: " + info.label + " (toque para alternar)");
+        });
+      }
+
+      let currentThemeChoice = getSavedThemeChoice();
+      applyTheme(currentThemeChoice);
+
+      try {
+        if (window.matchMedia) {
+          const mql = window.matchMedia("(prefers-color-scheme: dark)");
+          const onSystemChange = function () {
+            if (currentThemeChoice === "auto") {
+              applyTheme("auto");
+            }
+          };
+          if (mql.addEventListener) mql.addEventListener("change", onSystemChange);
+          else if (mql.addListener) mql.addListener(onSystemChange);
+        }
+      } catch (e) {}
 
       const NAV_ITEMS = [
         { id: "home", label: "Início", icon: ICONS.home },
@@ -1711,7 +2011,7 @@
                   ${expanded ? `
                     <div class="accordion-body">
                       <p class="section-desc"><strong>O que avaliam:</strong> ${esc(q.whatRecruitersLookFor)}</p>
-                      <div class="alert" style="background:var(--tertiary-container);color:var(--on-tertiary-container);margin-bottom:10px;">
+                      <div class="alert alert-warn" style="margin-bottom:10px;">
                         <span><strong>Dica de ouro:</strong> ${esc(q.goldenTip)}</span>
                       </div>
                       <div class="card-soft" style="margin-bottom:12px;">
@@ -1835,6 +2135,7 @@
 
       function render() {
         renderNav();
+        renderThemeButtons(currentThemeChoice);
         const root = document.getElementById("app-root");
         if (ui.activeTab === "home") root.innerHTML = renderHome();
         else if (ui.activeTab === "resume") root.innerHTML = renderResume();
@@ -1855,7 +2156,13 @@
         const actionEl = e.target.closest("[data-action]");
         if (actionEl) {
           const action = actionEl.getAttribute("data-action");
-          if (action === "go-resume") {
+          if (action === "cycle-theme") {
+            const idx = THEME_ORDER.indexOf(currentThemeChoice);
+            currentThemeChoice = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+            saveThemeChoice(currentThemeChoice);
+            applyTheme(currentThemeChoice);
+            showToast("Tema: " + THEME_META[currentThemeChoice].label);
+          } else if (action === "go-resume") {
             ui.activeTab = "resume";
             window.scrollTo({ top: 0, behavior: "smooth" });
             render();
