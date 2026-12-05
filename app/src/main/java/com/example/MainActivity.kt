@@ -4,14 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Home
@@ -20,7 +25,11 @@ import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Work
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -29,6 +38,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -38,6 +48,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -221,6 +232,31 @@ private fun MainCareerApp(
   val navBackStackEntry by navController.currentBackStackEntryAsState()
   val currentRoute = navBackStackEntry?.destination?.route ?: ROUTE_HOME
 
+  var showSignOutDialog by remember { mutableStateOf(false) }
+  if (showSignOutDialog) {
+    AlertDialog(
+      onDismissRequest = { showSignOutDialog = false },
+      title = { Text("Sair da conta?") },
+      text = {
+        Text("Seu currículo, candidaturas e anotações continuam salvos com segurança na sua conta Google.")
+      },
+      confirmButton = {
+        Button(
+          onClick = {
+            showSignOutDialog = false
+            onSignOut()
+          },
+          modifier = Modifier.testTag("confirm_sign_out_button_global"),
+        ) {
+          Text("Sair")
+        }
+      },
+      dismissButton = {
+        TextButton(onClick = { showSignOutDialog = false }) { Text("Cancelar") }
+      },
+    )
+  }
+
   fun navigateToTab(route: String) {
     navController.navigate(route) {
       popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -237,6 +273,29 @@ private fun MainCareerApp(
 
     Scaffold(
       snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+      topBar = {
+        if (currentRoute != ROUTE_HOME) {
+          Row(
+            modifier =
+              Modifier.fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            IconButton(
+              onClick = { showSignOutDialog = true },
+              modifier = Modifier.testTag("sign_out_button_global"),
+            ) {
+              Icon(
+                imageVector = Icons.AutoMirrored.Rounded.Logout,
+                contentDescription = stringResource(R.string.cd_sign_out),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+        }
+      },
       contentWindowInsets = WindowInsets.safeDrawing,
       bottomBar = {
         if (!useNavRail) {
