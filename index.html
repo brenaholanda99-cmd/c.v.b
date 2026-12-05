@@ -84,6 +84,8 @@
       --paper-meta: #4a5568;
       --paper-section-title: #1d3557;
       --paper-divider: #cbd5e0;
+      --focus-ring: #0b6e4f;
+      --nav-badge-text: #ffffff;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
@@ -145,6 +147,8 @@
       --paper-meta: #4a5568;
       --paper-section-title: #1d3557;
       --paper-divider: #cbd5e0;
+      --focus-ring: #75e0b4;
+      --nav-badge-text: #241500;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
@@ -166,6 +170,11 @@
 
     button, input, textarea, select {
       font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
     /* Layout Shell */
@@ -221,7 +230,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      min-height: 40px;
+      min-height: 44px;
       padding: 7px 13px;
       font-size: 12.5px;
       font-weight: 700;
@@ -269,6 +278,7 @@
     }
 
     .nav-btn {
+      position: relative;
       appearance: none;
       background: transparent;
       border: none;
@@ -297,6 +307,22 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--tertiary);
+      color: var(--nav-badge-text);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 18px;
+      text-align: center;
     }
 
     @media (min-width: 768px) {
@@ -348,6 +374,11 @@
         width: 100%;
         padding: 12px 14px;
         font-size: 14px;
+      }
+
+      .nav-badge {
+        position: static;
+        margin-left: auto;
       }
 
       .rail-footer {
@@ -587,8 +618,19 @@
       transition: background 0.16s ease, transform 0.1s ease;
     }
 
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+    }
+
     .btn:active {
       transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -596,7 +638,7 @@
       color: var(--on-primary);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
@@ -606,7 +648,7 @@
       border: 1.5px solid var(--primary);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       background: var(--primary-container);
       color: var(--on-primary-container);
     }
@@ -614,6 +656,7 @@
     .btn-subtle {
       background: var(--surface-variant);
       color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .btn-danger-icon {
@@ -627,6 +670,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .btn-danger-icon:hover {
@@ -660,16 +704,32 @@
       margin-bottom: 16px;
     }
 
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .segmented.cols-3 .seg-btn {
+      font-size: 12.5px;
+      padding: 6px;
+      line-height: 1.2;
+    }
+
     .seg-btn {
       appearance: none;
       border: none;
       background: transparent;
       color: var(--text-muted);
       min-height: 44px;
+      padding: 6px 8px;
       border-radius: 11px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
       transition: background 0.16s ease, color 0.16s ease;
     }
 
@@ -695,7 +755,8 @@
     .input, .textarea, .select {
       width: 100%;
       font-size: 16px;
-      padding: 12px 13px;
+      min-height: 46px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1.5px solid var(--input-border);
       background: var(--input-bg);
@@ -711,6 +772,33 @@
     .textarea {
       resize: vertical;
       min-height: 92px;
+    }
+
+    /* Course Item Card */
+    .course-item {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .course-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .course-gentle-warn {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--alert-warn-bg);
+      color: var(--alert-warn-text);
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     /* Chips */
@@ -729,9 +817,12 @@
       font-size: 13px;
       font-weight: 600;
       padding: 8px 12px;
-      min-height: 38px;
+      min-height: 44px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s ease;
     }
 
@@ -768,6 +859,11 @@
       color: var(--on-tertiary-container);
     }
 
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
     /* Alerts */
     .alert {
       border-radius: var(--radius-md);
@@ -792,6 +888,36 @@
     .alert-danger {
       background: var(--danger-bg);
       color: var(--danger-text);
+    }
+
+    /* Notices of Today */
+    .today-notices-card {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .notice-row:first-of-type {
+      margin-top: 8px;
+    }
+
+    .notice-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
 
     /* A4 Paper Preview */
@@ -853,9 +979,21 @@
       margin: 0;
     }
 
+    .a4-course-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--paper-text);
+    }
+
+    .a4-course-list li {
+      margin-bottom: 4px;
+    }
+
     /* Accordion & Checklist */
     .accordion-header {
       width: 100%;
+      min-height: 44px;
       background: transparent;
       border: none;
       text-align: left;
@@ -1044,6 +1182,7 @@
 
       const STORAGE_KEY = "primeiro_passo_web_v1";
       const THEME_STORAGE_KEY = "primeiro_passo_tema";
+      const MAX_COURSES = 20;
 
       const ICONS = {
         home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -1052,6 +1191,7 @@
         interview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
         trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
         external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
         themeAuto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>',
         themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
         themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>'
@@ -1142,6 +1282,14 @@
           "Ensino Técnico — Completo",
           "Ensino Superior — Cursando"
         ],
+        courseInstitutionSuggestions: [
+          "Fundação Bradesco",
+          "Senac",
+          "Sebrae",
+          "SENAI",
+          "CIEE",
+          "Google"
+        ],
         objectiveTemplates: [
           {
             area: "Jovem Aprendiz",
@@ -1214,35 +1362,40 @@
             badge: "Estágio e Aprendiz",
             description: "Um dos maiores centros de integração do Brasil para vagas de Jovem Aprendiz e Estágio.",
             url: "https://portal.ciee.org.br/",
-            isCourses: false
+            isCourses: false,
+            alertTip: "Ative alertas de novas vagas no cadastro gratuito e no app CIEE."
           },
           {
             name: "Nube",
             badge: "Estágio e Aprendiz",
             description: "Milhares de vagas em todo o país para estudantes do Ensino Médio, Técnico e Superior.",
             url: "https://www.nube.com.br/",
-            isCourses: false
+            isCourses: false,
+            alertTip: "Receba avisos de vagas compatíveis com seu curso e região por e-mail."
           },
           {
             name: "Gupy",
             badge: "Grandes Empresas",
             description: "Portal usado pelas maiores redes de varejo, bancos e indústrias do Brasil.",
             url: "https://portal.gupy.io/",
-            isCourses: false
+            isCourses: false,
+            alertTip: "Salve suas buscas e ative alertas de novas vagas por e-mail ou aplicativo."
           },
           {
             name: "Vagas.com",
             badge: "1º Emprego",
             description: "Busque filtrando por 'Jovem Aprendiz', 'Estágio' ou 'Sem experiência'.",
             url: "https://www.vagas.com.br/",
-            isCourses: false
+            isCourses: false,
+            alertTip: "Crie alertas personalizados gratuitos para receber oportunidades diárias por e-mail."
           },
           {
             name: "InfoJobs",
             badge: "Operacional e Loja",
             description: "Forte presença em vagas de atendimento, auxiliar administrativo e comércio.",
             url: "https://www.infojobs.com.br/",
-            isCourses: false
+            isCourses: false,
+            alertTip: "Configure alertas de busca por cidade e área sem experiência."
           },
           {
             name: "Emprega Brasil (Gov)",
@@ -1272,6 +1425,13 @@
             url: "https://sebrae.com.br/sites/PortalSebrae/cursosonline",
             isCourses: true
           }
+        ],
+        alertPortals: [
+          { name: "CIEE", desc: "Alertas por perfil de Estágio e Jovem Aprendiz.", url: "https://portal.ciee.org.br/" },
+          { name: "Nube", desc: "Vagas por e-mail conforme sua escolaridade.", url: "https://www.nube.com.br/" },
+          { name: "Gupy", desc: "Notificações gratuitas pelo app ou e-mail.", url: "https://portal.gupy.io/" },
+          { name: "Vagas.com", desc: "Alertas diários para vagas sem experiência.", url: "https://www.vagas.com.br/" },
+          { name: "InfoJobs", desc: "Avisos por área e cidade na sua conta gratuita.", url: "https://www.infojobs.com.br/" }
         ],
         programGuides: [
           {
@@ -1417,9 +1577,75 @@
           { id: "PESQUISANDO", label: "Pesquisando" },
           { id: "ENVIADO", label: "Currículo enviado" },
           { id: "ENTREVISTA", label: "Entrevista" },
-          { id: "CONCLUIDO", label: "Retorno recebido" }
+          { id: "CONCLUIDO", label: "Retorno recebido" },
+          { id: "APROVADO", label: "Aprovado(a)" }
+        ],
+        weekdays: [
+          { id: 1, label: "Segunda-feira" },
+          { id: 2, label: "Terça-feira" },
+          { id: 3, label: "Quarta-feira" },
+          { id: 4, label: "Quinta-feira" },
+          { id: 5, label: "Sexta-feira" },
+          { id: 6, label: "Sábado" },
+          { id: 0, label: "Domingo" }
         ]
       };
+
+      function createCourseId() {
+        return "crs_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      }
+
+      function parseCourseHours(val) {
+        const digits = String(val || "").replace(/\D/g, "");
+        if (!digits) return 0;
+        const n = parseInt(digits, 10);
+        return Number.isFinite(n) && n >= 1 ? n : 0;
+      }
+
+      function sanitizeCourse(raw) {
+        const obj = raw && typeof raw === "object" ? raw : {};
+        const hoursNum = parseCourseHours(obj.hours);
+        return {
+          id: typeof obj.id === "string" && obj.id ? obj.id : createCourseId(),
+          name: String(obj.name || "").slice(0, 120),
+          institution: String(obj.institution || "").slice(0, 80),
+          hours: hoursNum >= 1 ? String(hoursNum) : "",
+          year: String(obj.year || "").slice(0, 12)
+        };
+      }
+
+      function formatCourseLine(c) {
+        if (!c) return "";
+        const name = String(c.name || "").trim();
+        const inst = String(c.institution || "").trim();
+        const hrs = parseCourseHours(c.hours);
+        const year = String(c.year || "").trim();
+        const main = [name, inst].filter(Boolean).join(" — ");
+        const meta = [hrs >= 1 ? hrs + "h" : "", year].filter(Boolean).join(", ");
+        if (main && meta) return main + " (" + meta + ")";
+        if (main) return main;
+        if (meta) return "(" + meta + ")";
+        return "";
+      }
+
+      function sanitizeApplication(raw) {
+        const obj = raw && typeof raw === "object" ? raw : {};
+        const validStatus = CATALOG.statusOrder.some((s) => s.id === obj.status) ? obj.status : "ENVIADO";
+        const validProgram = CATALOG.programTypes.some((t) => t.id === obj.programType) ? obj.programType : "JOVEM_APRENDIZ";
+        const validOffset = obj.reminderOffset === "1d" || obj.reminderOffset === "1h" ? obj.reminderOffset : "none";
+        return {
+          id: typeof obj.id === "string" && obj.id ? obj.id : "app_" + Date.now(),
+          company: String(obj.company || "").slice(0, 100),
+          roleTitle: String(obj.roleTitle || "").slice(0, 100),
+          programType: validProgram,
+          platform: String(obj.platform || "").slice(0, 80),
+          status: validStatus,
+          notes: String(obj.notes || "").slice(0, 500),
+          interviewDate: /^\d{4}-\d{2}-\d{2}$/.test(String(obj.interviewDate || "")) ? String(obj.interviewDate) : "",
+          interviewTime: /^\d{2}:\d{2}$/.test(String(obj.interviewTime || "")) ? String(obj.interviewTime) : "",
+          reminderOffset: validOffset
+        };
+      }
 
       const defaultState = () => ({
         resume: {
@@ -1435,13 +1661,24 @@
           institution: "",
           graduationYear: "",
           projectsText: "",
-          coursesText: "",
+          courses: [],
           skills: [],
           languagesText: ""
         },
         applications: [],
         interviewNotes: {},
-        checklist: {}
+        checklist: {},
+        notificationsEnabled: false,
+        dismissedNotices: {},
+        notifiedNotices: {},
+        weeklyPortalReminder: {
+          enabled: false,
+          weekday: 1,
+          time: "09:00",
+          enabledSince: "",
+          dismissedDate: "",
+          notifiedDate: ""
+        }
       });
 
       function loadState() {
@@ -1450,12 +1687,57 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           const base = defaultState();
-          return {
-            resume: Object.assign(base.resume, parsed.resume || {}),
-            applications: Array.isArray(parsed.applications) ? parsed.applications : [],
-            interviewNotes: parsed.interviewNotes && typeof parsed.interviewNotes === "object" ? parsed.interviewNotes : {},
-            checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {}
+          const rawResume = parsed.resume && typeof parsed.resume === "object" ? parsed.resume : {};
+
+          let courses = [];
+          let migrated = false;
+          if (Array.isArray(rawResume.courses)) {
+            courses = rawResume.courses.slice(0, MAX_COURSES).map(sanitizeCourse);
+          }
+
+          if (courses.length === 0 && typeof rawResume.coursesText === "string" && rawResume.coursesText.trim()) {
+            const lines = rawResume.coursesText
+              .split(/\r?\n/)
+              .map((line) => line.trim())
+              .filter(Boolean)
+              .slice(0, MAX_COURSES);
+            courses = lines.map((line) => sanitizeCourse({ name: line }));
+            migrated = true;
+          }
+
+          const mergedResume = Object.assign(base.resume, rawResume, { courses });
+          delete mergedResume.coursesText;
+
+          const weeklyRaw = parsed.weeklyPortalReminder && typeof parsed.weeklyPortalReminder === "object"
+            ? parsed.weeklyPortalReminder
+            : {};
+          const weekdayNum = Number(weeklyRaw.weekday);
+          const weekly = {
+            enabled: Boolean(weeklyRaw.enabled),
+            weekday: Number.isInteger(weekdayNum) && weekdayNum >= 0 && weekdayNum <= 6 ? weekdayNum : 1,
+            time: /^\d{2}:\d{2}$/.test(String(weeklyRaw.time || "")) ? String(weeklyRaw.time) : "09:00",
+            enabledSince: String(weeklyRaw.enabledSince || ""),
+            dismissedDate: String(weeklyRaw.dismissedDate || ""),
+            notifiedDate: String(weeklyRaw.notifiedDate || "")
           };
+
+          const result = {
+            resume: mergedResume,
+            applications: Array.isArray(parsed.applications) ? parsed.applications.map(sanitizeApplication) : [],
+            interviewNotes: parsed.interviewNotes && typeof parsed.interviewNotes === "object" ? parsed.interviewNotes : {},
+            checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {},
+            notificationsEnabled: Boolean(parsed.notificationsEnabled),
+            dismissedNotices: parsed.dismissedNotices && typeof parsed.dismissedNotices === "object" ? parsed.dismissedNotices : {},
+            notifiedNotices: parsed.notifiedNotices && typeof parsed.notifiedNotices === "object" ? parsed.notifiedNotices : {},
+            weeklyPortalReminder: weekly
+          };
+
+          if (migrated) {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+            } catch (e) {}
+          }
+          return result;
         } catch (e) {
           return defaultState();
         }
@@ -1467,7 +1749,8 @@
         resumeSubTab: "edit",
         oppsSubTab: "portals",
         interviewSubTab: "questions",
-        expandedQuestion: CATALOG.interviewQuestions[0].key
+        expandedQuestion: CATALOG.interviewQuestions[0].key,
+        editingAppScheduleId: null
       };
 
       function persistState() {
@@ -1484,7 +1767,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
       }
 
       function esc(str) {
@@ -1496,13 +1779,215 @@
           .replace(/'/g, "&#39;");
       }
 
+      // Notifications Helpers (Zero-server browser API + iOS checks)
+      function isNotificationSupported() {
+        return typeof window !== "undefined" && "Notification" in window;
+      }
+
+      function getNotificationPermission() {
+        if (!isNotificationSupported()) return "unsupported";
+        try {
+          return window.Notification.permission || "default";
+        } catch (e) {
+          return "unsupported";
+        }
+      }
+
+      function isIosDevice() {
+        try {
+          return /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isStandaloneMode() {
+        try {
+          return Boolean(window.navigator.standalone) ||
+            Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isIosSafariNotInstalled() {
+        return isIosDevice() && !isStandaloneMode();
+      }
+
+      function isBrowserNotificationsActive() {
+        return Boolean(state.notificationsEnabled) && getNotificationPermission() === "granted";
+      }
+
+      function getNotificationStatusInfo() {
+        const perm = getNotificationPermission();
+        if (perm === "unsupported") {
+          return { key: "unsupported", label: "Sem suporte", badgeClass: "badge-secondary" };
+        }
+        if (perm === "denied") {
+          return { key: "blocked", label: "Bloqueado", badgeClass: "badge-danger" };
+        }
+        if (perm === "granted" && state.notificationsEnabled) {
+          return { key: "enabled", label: "Ativado", badgeClass: "badge-primary" };
+        }
+        return { key: "disabled", label: "Desativado", badgeClass: "badge-amber" };
+      }
+
+      function sendBrowserNotification(title, body) {
+        if (!isBrowserNotificationsActive()) return false;
+        try {
+          new window.Notification(title, { body });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function requestBrowserPermission() {
+        if (!isNotificationSupported()) return Promise.resolve("unsupported");
+        try {
+          const res = window.Notification.requestPermission();
+          if (res && typeof res.then === "function") {
+            return res.catch(() => getNotificationPermission());
+          }
+          return Promise.resolve(res || getNotificationPermission());
+        } catch (e) {
+          return new Promise((resolve) => {
+            try {
+              window.Notification.requestPermission((perm) => resolve(perm));
+            } catch (err) {
+              resolve("denied");
+            }
+          });
+        }
+      }
+
+      // Date / Reminder Helpers
+      function toDateKey(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function parseLocalDateTime(dateStr, timeStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return null;
+        const parts = dateStr.split("-").map(Number);
+        let hh = 9;
+        let mm = 0;
+        if (/^\d{2}:\d{2}$/.test(String(timeStr || ""))) {
+          const tp = timeStr.split(":").map(Number);
+          hh = tp[0];
+          mm = tp[1];
+        }
+        return new Date(parts[0], parts[1] - 1, parts[2], hh, mm, 0, 0);
+      }
+
+      function formatDateBr(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return "";
+        const p = dateStr.split("-");
+        return p[2] + "/" + p[1] + "/" + p[0];
+      }
+
+      function getDueNotices(nowDate) {
+        const now = nowDate || new Date();
+        const nowMs = now.getTime();
+        const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+        const notices = [];
+
+        // 1) Application interview reminders
+        state.applications.forEach((app) => {
+          if (!app.interviewDate || app.reminderOffset === "none") return;
+          const interviewDt = parseLocalDateTime(app.interviewDate, app.interviewTime || "09:00");
+          if (!interviewDt) return;
+          const offsetMs = app.reminderOffset === "1h" ? 3600 * 1000 : 24 * 3600 * 1000;
+          const triggerMs = interviewDt.getTime() - offsetMs;
+          if (triggerMs > todayEnd) return;
+
+          const noticeKey = "app_" + app.id + "_" + app.interviewDate + "_" + (app.interviewTime || "09:00") + "_" + app.reminderOffset;
+          if (state.dismissedNotices && state.dismissedNotices[noticeKey]) return;
+
+          const isOverdue = triggerMs <= nowMs;
+          const offsetLabel = app.reminderOffset === "1h" ? "1 hora antes" : "1 dia antes";
+          const whenText = formatDateBr(app.interviewDate) + " às " + (app.interviewTime || "09:00");
+          notices.push({
+            kind: "app",
+            key: noticeKey,
+            appId: app.id,
+            badge: isOverdue ? "Lembrete ativo" : "Para hoje",
+            isOverdue,
+            title: "Entrevista: " + (app.roleTitle || "Vaga") + (app.company ? " — " + app.company : ""),
+            subtitle: "Marcada para " + whenText + " • Aviso configurado para " + offsetLabel + "."
+          });
+        });
+
+        // 2) Weekly portal reminder
+        const wr = state.weeklyPortalReminder;
+        if (wr && wr.enabled) {
+          const todayKey = toDateKey(now);
+          const todayWeekday = now.getDay();
+          const diffDays = (todayWeekday - wr.weekday + 7) % 7;
+          const occDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffDays);
+          const occKey = toDateKey(occDate);
+          const occDt = parseLocalDateTime(occKey, wr.time || "09:00");
+          const enabledSince = wr.enabledSince || occKey;
+
+          if (occDt && occKey >= enabledSince && wr.dismissedDate !== occKey && occDt.getTime() <= todayEnd) {
+            const isOverdue = occDt.getTime() <= nowMs;
+            const dayName = (CATALOG.weekdays.find((w) => w.id === wr.weekday) || CATALOG.weekdays[0]).label;
+            notices.push({
+              kind: "weekly",
+              key: "weekly_" + occKey,
+              occKey,
+              badge: occKey === todayKey ? "Hoje • Portais" : "Pendente",
+              isOverdue,
+              title: "Abrir os portais de vagas",
+              subtitle: "Lembrete semanal (" + dayName + " às " + (wr.time || "09:00") + ") para conferir novas oportunidades."
+            });
+          }
+        }
+
+        return notices;
+      }
+
+      function checkAndDispatchDueNotifications() {
+        const notices = getDueNotices(new Date());
+        let changed = false;
+        if (isBrowserNotificationsActive()) {
+          notices.forEach((n) => {
+            if (!n.isOverdue) return;
+            if (n.kind === "app") {
+              if (!state.notifiedNotices[n.key]) {
+                if (sendBrowserNotification(n.title, n.subtitle)) {
+                  state.notifiedNotices[n.key] = true;
+                  changed = true;
+                }
+              }
+            } else if (n.kind === "weekly") {
+              if (state.weeklyPortalReminder.notifiedDate !== n.occKey) {
+                if (sendBrowserNotification(n.title, n.subtitle)) {
+                  state.weeklyPortalReminder.notifiedDate = n.occKey;
+                  changed = true;
+                }
+              }
+            }
+          });
+        }
+        if (changed) persistState();
+        return notices;
+      }
+
       function computeCompleteness(r) {
+        const coursesList = Array.isArray(r.courses) ? r.courses : [];
+        const hasValidCourse = coursesList.some((c) => {
+          return String(c.name || "").trim() && String(c.institution || "").trim() && parseCourseHours(c.hours) >= 1;
+        });
+
         const checks = [
           [Boolean(r.fullName.trim() && r.phone.trim() && r.cityState.trim()), "Complete nome, cidade/UF e WhatsApp"],
           [Boolean(r.objective.trim()), "Defina seu objetivo profissional"],
           [Boolean(r.educationLevel.trim() && r.institution.trim()), "Informe escolaridade e escola/faculdade"],
           [Boolean(r.projectsText.trim()), "Adicione projetos escolares, monitoria ou voluntariado"],
-          [Boolean(r.coursesText.trim()), "Inclua cursos livres ou certificados"],
+          [hasValidCourse, "Inclua ao menos 1 curso com instituição e carga horária"],
           [Array.isArray(r.skills) && r.skills.length > 0, "Selecione ao menos 3 habilidades"]
         ];
         const done = checks.filter((c) => c[0]).length;
@@ -1543,9 +2028,12 @@
           lines.push("");
         }
 
-        if (r.coursesText.trim()) {
+        const formattedCourses = (Array.isArray(r.courses) ? r.courses : [])
+          .map(formatCourseLine)
+          .filter(Boolean);
+        if (formattedCourses.length > 0) {
           lines.push("CURSOS COMPLEMENTARES");
-          lines.push(r.coursesText.trim());
+          formattedCourses.forEach((line) => lines.push(line));
           lines.push("");
         }
 
@@ -1563,28 +2051,63 @@
         return lines.join("\n");
       }
 
-      function renderNav() {
+      function renderNav(dueCount) {
         document.querySelectorAll(".nav-btn").forEach((btn) => {
           const id = btn.getAttribute("data-tab");
           const item = NAV_ITEMS.find((n) => n.id === id);
           if (!item) return;
-          btn.innerHTML = item.icon + "<span>" + item.label + "</span>";
+          const badgeHtml = id === "home" && dueCount > 0
+            ? `<span class="nav-badge" aria-label="${dueCount} avisos de hoje">${dueCount}</span>`
+            : "";
+          btn.innerHTML = item.icon + "<span>" + item.label + "</span>" + badgeHtml;
           btn.classList.toggle("active", ui.activeTab === id);
         });
       }
 
-      function renderHome() {
+      function renderHome(dueNotices) {
         const comp = computeCompleteness(state.resume);
         const appsCount = state.applications.length;
         const practicedCount = Object.values(state.interviewNotes).filter((n) => n && n.practiced).length;
         const totalQuestions = CATALOG.interviewQuestions.length;
         const firstName = state.resume.fullName.trim().split(" ")[0] || "Jovem";
 
+        const noticesHtml = dueNotices.length > 0 ? `
+          <section class="today-notices-card" aria-label="Avisos de hoje">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${ICONS.bell}
+                <strong style="font-size:16px;">Avisos de hoje</strong>
+              </div>
+              <span class="badge badge-amber">${dueNotices.length}</span>
+            </div>
+            ${dueNotices.map((n) => `
+              <div class="notice-row">
+                <div style="min-width:0;flex:1;">
+                  <span class="badge ${n.isOverdue ? "badge-amber" : "badge-primary"}" style="margin-bottom:5px;">${esc(n.badge)}</span>
+                  <div style="font-size:14.5px;font-weight:700;">${esc(n.title)}</div>
+                  <div style="font-size:13px;color:var(--text-muted);">${esc(n.subtitle)}</div>
+                  <div class="notice-actions">
+                    ${n.kind === "app"
+                      ? `<button class="btn btn-outline btn-sm" type="button" data-action="go-tracker">Ver candidatura</button>`
+                      : `<button class="btn btn-outline btn-sm" type="button" data-action="go-portals">Abrir portais</button>`}
+                    <button class="btn btn-subtle btn-sm" type="button" data-dismiss-notice="${esc(n.key)}">Marcar como visto</button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+            <p class="section-desc" style="margin:10px 0 0;font-size:12px;">
+              Os avisos aparecem quando o site está aberto ou instalado na Tela de Início. Tudo fica salvo apenas no seu aparelho.
+            </p>
+          </section>
+        ` : "";
+
         return `
           <div class="page-header">
             <h1 class="page-title">Olá, ${esc(firstName)}!</h1>
             <p class="page-subtitle">Sua jornada rumo ao primeiro emprego no Brasil.</p>
           </div>
+
+          ${noticesHtml}
 
           <div class="hero-banner">
             <div>
@@ -1675,9 +2198,59 @@
         `;
       }
 
+      function courseNeedsGentleWarning(c) {
+        return !String(c.institution || "").trim() || parseCourseHours(c.hours) < 1;
+      }
+
+      function renderCourseEditorItem(c, index) {
+        const instTrim = String(c.institution || "").trim();
+        const isPreset = CATALOG.courseInstitutionSuggestions.includes(instTrim);
+        const isOtherSelected = Boolean(instTrim) && !isPreset;
+        const showGentle = courseNeedsGentleWarning(c);
+
+        return `
+          <div class="course-item" data-course-id="${esc(c.id)}">
+            <div class="course-item-head">
+              <strong style="font-size:14px;color:var(--primary);">Curso ${index + 1}</strong>
+              <button class="btn-danger-icon" type="button" data-remove-course="${esc(c.id)}" aria-label="Remover curso ${index + 1}">
+                ${ICONS.trash}
+              </button>
+            </div>
+            <div class="field">
+              <label for="c-name-${esc(c.id)}">Nome do curso *</label>
+              <input id="c-name-${esc(c.id)}" class="input" data-course-id="${esc(c.id)}" data-course-field="name" maxlength="120" value="${esc(c.name)}" placeholder="Ex: Excel Básico" required />
+            </div>
+            <div class="field">
+              <label for="c-inst-${esc(c.id)}">Instituição *</label>
+              <div class="chip-wrap" style="margin-bottom:8px;">
+                ${CATALOG.courseInstitutionSuggestions.map((inst) => `
+                  <button class="chip ${instTrim === inst ? "selected" : ""}" type="button" data-course-inst-preset="${esc(inst)}" data-course-id="${esc(c.id)}">${esc(inst)}</button>
+                `).join("")}
+                <button class="chip ${isOtherSelected ? "selected" : ""}" type="button" data-course-inst-other="${esc(c.id)}">Outra</button>
+              </div>
+              <input id="c-inst-${esc(c.id)}" class="input" data-course-id="${esc(c.id)}" data-course-field="institution" maxlength="80" value="${esc(c.institution)}" placeholder="Ex: Fundação Bradesco, Senac..." required />
+            </div>
+            <div class="grid-2 responsive-stack" style="margin-bottom:0;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="c-hours-${esc(c.id)}">Carga horária (horas) *</label>
+                <input id="c-hours-${esc(c.id)}" class="input" type="number" inputmode="numeric" min="1" step="1" data-course-id="${esc(c.id)}" data-course-field="hours" value="${esc(c.hours)}" placeholder="Ex: 20" required />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="c-year-${esc(c.id)}">Ano de conclusão (opcional)</label>
+                <input id="c-year-${esc(c.id)}" class="input" inputmode="numeric" maxlength="12" data-course-id="${esc(c.id)}" data-course-field="year" value="${esc(c.year)}" placeholder="Ex: 2025" />
+              </div>
+            </div>
+            <div id="course-warn-${esc(c.id)}" class="course-gentle-warn ${showGentle ? "" : "hidden"}">
+              Recrutadores gostam de ver quem emitiu o certificado e quantas horas.
+            </div>
+          </div>
+        `;
+      }
+
       function renderResume() {
         const r = state.resume;
         const isEdit = ui.resumeSubTab === "edit";
+        const courses = Array.isArray(r.courses) ? r.courses : [];
 
         const header = `
           <div class="page-header no-print">
@@ -1777,11 +2350,24 @@
             </div>
 
             <div class="card">
-              <h3 style="margin:0 0 10px;color:var(--primary);font-size:16px;">5. Cursos, Habilidades e Idiomas</h3>
-              <div class="field">
-                <label for="f-courses">Cursos livres e certificados</label>
-                <textarea id="f-courses" class="textarea" data-resume-field="coursesText" maxlength="1200" placeholder="Ex: Excel Básico — Fundação Bradesco (20h, 2025)&#10;Atendimento ao Cliente — Senac PSG">${esc(r.coursesText)}</textarea>
+              <h3 style="margin:0 0 8px;color:var(--primary);font-size:16px;">5. Cursos, Habilidades e Idiomas</h3>
+              <p class="section-desc">
+                Cursos Complementares (${courses.length}/${MAX_COURSES}): informe nome, quem emitiu o certificado e carga horária.
+              </p>
+
+              ${courses.length === 0 ? `
+                <div class="card-soft" style="margin-bottom:12px;">
+                  <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Nenhum curso adicionado ainda.</div>
+                  <div style="font-size:12.5px;color:var(--text-muted);">Cursos gratuitos do Senac, Fundação Bradesco ou Sebrae contam muitos pontos no 1º emprego.</div>
+                </div>
+              ` : courses.map((c, idx) => renderCourseEditorItem(c, idx)).join("")}
+
+              <div style="margin-bottom:16px;">
+                <button class="btn btn-outline btn-block" type="button" data-action="add-course" ${courses.length >= MAX_COURSES ? "disabled" : ""}>
+                  + Adicionar curso${courses.length >= MAX_COURSES ? " (limite de 20)" : ""}
+                </button>
               </div>
+
               <p class="section-desc" style="margin-bottom:8px;">Selecione suas principais habilidades (até 20):</p>
               <div class="chip-wrap">
                 ${CATALOG.suggestedSkills.map((sk) => `
@@ -1814,6 +2400,7 @@
         const loc = [r.neighborhood.trim(), r.cityState.trim()].filter(Boolean).join(", ");
         const contacts = [r.phone.trim(), r.email.trim(), r.linkedinUrl.trim()].filter(Boolean).join("  •  ");
         const eduLine = [r.educationLevel.trim(), r.institution.trim(), r.graduationYear.trim()].filter(Boolean).join(" — ");
+        const formattedCourses = courses.map(formatCourseLine).filter(Boolean);
 
         return header + `
           <div class="btn-row no-print">
@@ -1850,10 +2437,12 @@
               </div>
             ` : ""}
 
-            ${r.coursesText.trim() ? `
+            ${formattedCourses.length > 0 ? `
               <div class="a4-section">
                 <div class="a4-section-title">Cursos Complementares</div>
-                <p class="a4-text">${esc(r.coursesText.trim())}</p>
+                <ul class="a4-course-list">
+                  ${formattedCourses.map((line) => `<li>${esc(line)}</li>`).join("")}
+                </ul>
               </div>
             ` : ""}
 
@@ -1876,8 +2465,129 @@
         `;
       }
 
-      function renderOpportunities() {
-        const isPortals = ui.oppsSubTab === "portals";
+      function renderNoticesSection(dueNotices) {
+        const statusInfo = getNotificationStatusInfo();
+        const iosNotInstalled = isIosSafariNotInstalled();
+        const wr = state.weeklyPortalReminder;
+
+        let statusGuidance = "";
+        if (statusInfo.key === "unsupported") {
+          statusGuidance = `
+            <div class="alert alert-warn" style="margin-top:12px;margin-bottom:0;">
+              <span>Seu navegador não oferece notificações nativas, mas seus lembretes continuam aparecendo normalmente em <strong>"Avisos de hoje"</strong> na tela inicial quando você abrir o site.</span>
+            </div>
+          `;
+        } else if (statusInfo.key === "blocked") {
+          statusGuidance = `
+            <div class="alert alert-danger" style="margin-top:12px;margin-bottom:0;">
+              <span><strong>Permissão bloqueada no navegador.</strong> Para liberar: toque no ícone de cadeado ou ajustes ao lado do endereço do site, entre em <em>Permissões &gt; Notificações</em>, escolha <strong>Permitir</strong> e recarregue a página.</span>
+            </div>
+          `;
+        } else if (statusInfo.key === "enabled") {
+          statusGuidance = `
+            <div class="alert alert-info" style="margin-top:12px;margin-bottom:0;">
+              <span><strong>Avisos ativados!</strong> Quando o site estiver aberto ou instalado na Tela de Início, você receberá avisos ao mudar status ou quando chegar a hora de um lembrete.</span>
+            </div>
+          `;
+        }
+
+        const iosNote = iosNotInstalled ? `
+          <div class="alert alert-warn" style="margin-top:12px;margin-bottom:0;">
+            <span><strong>Você está no iPhone:</strong> no Safari, as notificações só funcionam com o site adicionado à Tela de Início (iOS 16.4 ou superior). Toque em <strong>Compartilhar</strong> e depois em <strong>"Adicionar à Tela de Início"</strong>.</span>
+          </div>
+        ` : "";
+
+        return `
+          <div class="alert alert-info">
+            <span><strong>Como funcionam os avisos:</strong> este site não usa servidores nem coleta seus dados. Os avisos e lembretes ficam no seu aparelho e aparecem quando o site está aberto ou instalado na Tela de Início.</span>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+              <strong style="font-size:16px;">Notificações do navegador</strong>
+              <span class="badge ${statusInfo.badgeClass}">${esc(statusInfo.label)}</span>
+            </div>
+            <p class="section-desc" style="margin-bottom:12px;">
+              Receba avisos no aparelho ao atualizar o status de uma candidatura ou quando chegar a hora de seus lembretes.
+            </p>
+            <div class="btn-row">
+              ${statusInfo.key === "enabled" ? `
+                <button class="btn btn-subtle" type="button" data-action="disable-notifications">Desativar</button>
+              ` : `
+                <button class="btn btn-primary" type="button" data-action="enable-notifications" ${statusInfo.key === "unsupported" ? "disabled" : ""}>Ativar avisos</button>
+              `}
+            </div>
+            ${statusGuidance}
+            ${iosNote}
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+              <strong style="font-size:16px;">Lembrete semanal: Abrir os portais de vagas</strong>
+              <span class="badge ${wr.enabled ? "badge-primary" : "badge-secondary"}">${wr.enabled ? "Ativo" : "Inativo"}</span>
+            </div>
+            <p class="section-desc">
+              Escolha um dia e horário fixos da semana para lembrar de conferir novas oportunidades nos portais. O lembrete aparece em "Avisos de hoje" e em notificação (se ativa).
+            </p>
+            <div class="grid-2 responsive-stack">
+              <div class="field" style="margin-bottom:0;">
+                <label for="w-day">Dia da semana</label>
+                <select id="w-day" class="select" data-weekly-field="weekday">
+                  ${CATALOG.weekdays.map((d) => `<option value="${d.id}" ${wr.weekday === d.id ? "selected" : ""}>${esc(d.label)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="w-time">Horário</label>
+                <input id="w-time" class="input" type="time" data-weekly-field="time" value="${esc(wr.time)}" />
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button class="btn ${wr.enabled ? "btn-subtle" : "btn-primary"}" type="button" data-action="toggle-weekly-reminder">
+                ${wr.enabled ? "Desativar lembrete semanal" : "Ativar lembrete semanal"}
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px;font-size:16px;color:var(--primary);">Receba vagas novas por e-mail ou app</h3>
+            <p class="section-desc" style="margin-bottom:12px;">
+              Como este site roda direto no seu aparelho sem servidor, ele não consulta vagas sozinho. Mas os principais portais do Brasil oferecem <strong>alertas gratuitos de vagas</strong> por e-mail ou aplicativo:
+            </p>
+            ${CATALOG.alertPortals.map((ap) => `
+              <div class="card-soft" style="margin-bottom:10px;padding:12px 14px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div style="min-width:160px;flex:1;">
+                    <strong style="font-size:14.5px;display:block;">${esc(ap.name)}</strong>
+                    <span style="font-size:12.5px;color:var(--text-muted);">${esc(ap.desc)}</span>
+                  </div>
+                  <a class="btn btn-outline btn-sm" href="${esc(ap.url)}" target="_blank" rel="noopener noreferrer">
+                    <span>Criar alerta</span>
+                    ${ICONS.external}
+                  </a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          ${dueNotices.length > 0 ? `
+            <div class="card">
+              <strong style="font-size:15px;display:block;margin-bottom:6px;">Lembretes ativos agora (${dueNotices.length})</strong>
+              ${dueNotices.map((n) => `
+                <div class="notice-row">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;">${esc(n.title)}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">${esc(n.subtitle)}</div>
+                  </div>
+                  <button class="btn btn-subtle btn-sm" type="button" data-dismiss-notice="${esc(n.key)}">Visto</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        `;
+      }
+
+      function renderOpportunities(dueNotices) {
+        const subTab = ui.oppsSubTab;
         const jobPortals = CATALOG.portals.filter((p) => !p.isCourses);
         const coursePortals = CATALOG.portals.filter((p) => p.isCourses);
 
@@ -1886,13 +2596,14 @@
             <h1 class="page-title">Primeiras Oportunidades</h1>
             <p class="page-subtitle">Portais confiáveis, cursos gratuitos com certificado e controle das suas vagas.</p>
           </div>
-          <div class="segmented">
-            <button class="seg-btn ${isPortals ? "active" : ""}" data-opps-tab="portals" type="button">Portais &amp; Cursos</button>
-            <button class="seg-btn ${!isPortals ? "active" : ""}" data-opps-tab="tracker" type="button">Minhas Candidaturas (${state.applications.length})</button>
+          <div class="segmented cols-3">
+            <button class="seg-btn ${subTab === "portals" ? "active" : ""}" data-opps-tab="portals" type="button">Portais &amp; Cursos</button>
+            <button class="seg-btn ${subTab === "tracker" ? "active" : ""}" data-opps-tab="tracker" type="button">Candidaturas (${state.applications.length})</button>
+            <button class="seg-btn ${subTab === "notices" ? "active" : ""}" data-opps-tab="notices" type="button">Avisos${dueNotices.length > 0 ? ` (${dueNotices.length})` : ""}</button>
           </div>
         `;
 
-        if (isPortals) {
+        if (subTab === "portals") {
           const renderPortal = (p) => `
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
@@ -1932,11 +2643,15 @@
           `;
         }
 
+        if (subTab === "notices") {
+          return header + renderNoticesSection(dueNotices);
+        }
+
         const appsHtml = state.applications.length === 0
           ? `
             <div class="card" style="text-align:center;padding:34px 20px;">
               <strong style="display:block;font-size:16px;margin-bottom:6px;">Nenhuma candidatura salva ainda</strong>
-              <p class="section-desc" style="margin-bottom:16px;">Ao se inscrever em vagas no CIEE, Nube ou Gupy, registre aqui para acompanhar suas respostas e entrevistas.</p>
+              <p class="section-desc" style="margin-bottom:16px;">Ao se inscrever em vagas no CIEE, Nube ou Gupy, registre aqui para acompanhar suas respostas e agendar lembretes de entrevista.</p>
               <button class="btn btn-primary" type="button" data-action="open-add-app">+ Registrar Candidatura</button>
             </div>
           `
@@ -1947,6 +2662,10 @@
             ${state.applications.map((app) => {
               const progLabel = (CATALOG.programTypes.find((t) => t.id === app.programType) || CATALOG.programTypes[0]).label;
               const statusObj = CATALOG.statusOrder.find((s) => s.id === app.status) || CATALOG.statusOrder[0];
+              const isApproved = app.status === "APROVADO";
+              const isEditingSchedule = ui.editingAppScheduleId === app.id;
+              const reminderLabel = app.reminderOffset === "1h" ? "Lembrete: 1 hora antes" : (app.reminderOffset === "1d" ? "Lembrete: 1 dia antes" : "Sem lembrete");
+
               return `
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
@@ -1958,13 +2677,54 @@
                       ${ICONS.trash}
                     </button>
                   </div>
-                  <div class="chip-wrap" style="margin-top:10px;margin-bottom:${app.notes ? "8px" : "0"};">
+
+                  <div class="chip-wrap" style="margin-top:10px;margin-bottom:10px;">
                     <span class="badge badge-secondary">${esc(progLabel)}</span>
+                    ${isApproved ? `<span class="badge badge-primary">✓ Conquista</span>` : ""}
                     <button class="chip selected" type="button" data-cycle-app="${esc(app.id)}">
                       ${esc(statusObj.label)} (toque para avançar)
                     </button>
                   </div>
-                  ${app.notes ? `<p class="section-desc" style="margin:0;">${esc(app.notes)}</p>` : ""}
+
+                  ${app.interviewDate ? `
+                    <div class="card-soft" style="padding:10px 12px;margin-bottom:10px;font-size:13px;">
+                      <strong>Entrevista:</strong> ${esc(formatDateBr(app.interviewDate))}${app.interviewTime ? ` às ${esc(app.interviewTime)}` : ""}
+                      <span style="color:var(--text-muted);"> • ${esc(reminderLabel)}</span>
+                    </div>
+                  ` : ""}
+
+                  ${app.notes ? `<p class="section-desc" style="margin:0 0 10px;">${esc(app.notes)}</p>` : ""}
+
+                  <button class="btn btn-subtle btn-sm" type="button" data-toggle-app-schedule="${esc(app.id)}">
+                    ${isEditingSchedule ? "Fechar data e lembrete" : (app.interviewDate ? "Editar data e lembrete" : "Informar data da entrevista e lembrete")}
+                  </button>
+
+                  ${isEditingSchedule ? `
+                    <div class="accordion-body">
+                      <div class="grid-2 responsive-stack">
+                        <div class="field" style="margin-bottom:0;">
+                          <label for="sched-date-${esc(app.id)}">Data da entrevista</label>
+                          <input id="sched-date-${esc(app.id)}" class="input" type="date" data-app-sched-date="${esc(app.id)}" value="${esc(app.interviewDate || "")}" />
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                          <label for="sched-time-${esc(app.id)}">Hora</label>
+                          <input id="sched-time-${esc(app.id)}" class="input" type="time" data-app-sched-time="${esc(app.id)}" value="${esc(app.interviewTime || "")}" />
+                        </div>
+                      </div>
+                      <div class="field" style="margin-top:10px;">
+                        <label for="sched-rem-${esc(app.id)}">Lembrete</label>
+                        <select id="sched-rem-${esc(app.id)}" class="select" data-app-sched-rem="${esc(app.id)}">
+                          <option value="none" ${app.reminderOffset === "none" ? "selected" : ""}>Sem lembrete</option>
+                          <option value="1d" ${app.reminderOffset === "1d" ? "selected" : ""}>1 dia antes</option>
+                          <option value="1h" ${app.reminderOffset === "1h" ? "selected" : ""}>1 hora antes</option>
+                        </select>
+                      </div>
+                      <div class="btn-row">
+                        <button class="btn btn-subtle btn-sm" type="button" data-clear-app-schedule="${esc(app.id)}">Limpar data</button>
+                        <button class="btn btn-primary btn-sm" type="button" data-save-app-schedule="${esc(app.id)}">Salvar lembrete</button>
+                      </div>
+                    </div>
+                  ` : ""}
                 </div>
               `;
             }).join("")}
@@ -2097,9 +2857,27 @@
                 <label for="m-platform">Portal (CIEE, Nube, Gupy...)</label>
                 <input id="m-platform" name="platform" class="input" maxlength="80" value="CIEE" />
               </div>
+              <div class="grid-2 responsive-stack">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="m-int-date">Data da entrevista (opcional)</label>
+                  <input id="m-int-date" name="interviewDate" class="input" type="date" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="m-int-time">Hora (opcional)</label>
+                  <input id="m-int-time" name="interviewTime" class="input" type="time" />
+                </div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label for="m-reminder">Lembrete da entrevista</label>
+                <select id="m-reminder" name="reminderOffset" class="select">
+                  <option value="none">Sem lembrete</option>
+                  <option value="1d" selected>1 dia antes</option>
+                  <option value="1h">1 hora antes</option>
+                </select>
+              </div>
               <div class="field">
                 <label for="m-notes">Observações (opcional)</label>
-                <textarea id="m-notes" name="notes" class="textarea" maxlength="500" placeholder="Link da vaga, salário, data da entrevista..."></textarea>
+                <textarea id="m-notes" name="notes" class="textarea" maxlength="500" placeholder="Link da vaga, salário, detalhes..."></textarea>
               </div>
               <div class="btn-row">
                 <button class="btn btn-subtle" type="button" data-action="close-modal">Cancelar</button>
@@ -2116,15 +2894,22 @@
           const company = String(fd.get("company") || "").trim();
           const roleTitle = String(fd.get("roleTitle") || "").trim();
           if (!company || !roleTitle) return;
-          state.applications.unshift({
+          const interviewDate = String(fd.get("interviewDate") || "").trim();
+          const interviewTime = String(fd.get("interviewTime") || "").trim();
+          const reminderOffset = interviewDate ? String(fd.get("reminderOffset") || "1d") : "none";
+
+          state.applications.unshift(sanitizeApplication({
             id: "app_" + Date.now(),
             company,
             roleTitle,
             programType: String(fd.get("programType") || "JOVEM_APRENDIZ"),
             platform: String(fd.get("platform") || "").trim(),
-            status: "ENVIADO",
-            notes: String(fd.get("notes") || "").trim()
-          });
+            status: interviewDate ? "ENTREVISTA" : "ENVIADO",
+            notes: String(fd.get("notes") || "").trim(),
+            interviewDate,
+            interviewTime,
+            reminderOffset
+          }));
           persistState();
           modal.classList.add("hidden");
           ui.oppsSubTab = "tracker";
@@ -2134,12 +2919,13 @@
       }
 
       function render() {
-        renderNav();
+        const dueNotices = checkAndDispatchDueNotifications();
+        renderNav(dueNotices.length);
         renderThemeButtons(currentThemeChoice);
         const root = document.getElementById("app-root");
-        if (ui.activeTab === "home") root.innerHTML = renderHome();
+        if (ui.activeTab === "home") root.innerHTML = renderHome(dueNotices);
         else if (ui.activeTab === "resume") root.innerHTML = renderResume();
-        else if (ui.activeTab === "opportunities") root.innerHTML = renderOpportunities();
+        else if (ui.activeTab === "opportunities") root.innerHTML = renderOpportunities(dueNotices);
         else root.innerHTML = renderInterview();
       }
 
@@ -2170,6 +2956,16 @@
             ui.activeTab = "opportunities";
             window.scrollTo({ top: 0, behavior: "smooth" });
             render();
+          } else if (action === "go-tracker") {
+            ui.activeTab = "opportunities";
+            ui.oppsSubTab = "tracker";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
+          } else if (action === "go-portals") {
+            ui.activeTab = "opportunities";
+            ui.oppsSubTab = "portals";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
           } else if (action === "go-interview") {
             ui.activeTab = "interview";
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2177,6 +2973,18 @@
           } else if (action === "save-explicit") {
             persistState();
             showToast("Currículo salvo no aparelho!");
+          } else if (action === "add-course") {
+            if (!Array.isArray(state.resume.courses)) state.resume.courses = [];
+            if (state.resume.courses.length >= MAX_COURSES) {
+              showToast("Limite máximo de 20 cursos atingido.");
+              return;
+            }
+            const newCourse = sanitizeCourse({ id: createCourseId() });
+            state.resume.courses.push(newCourse);
+            persistState();
+            render();
+            const newInp = document.getElementById("c-name-" + newCourse.id);
+            if (newInp) newInp.focus();
           } else if (action === "add-custom-skill") {
             const inp = document.getElementById("f-custom-skill");
             const val = inp ? inp.value.trim() : "";
@@ -2207,6 +3015,97 @@
             openAddApplicationModal();
           } else if (action === "close-modal") {
             document.getElementById("modal-root").classList.add("hidden");
+          } else if (action === "enable-notifications") {
+            if (!isNotificationSupported()) {
+              showToast("Este navegador não suporta notificações.");
+              render();
+              return;
+            }
+            requestBrowserPermission().then((perm) => {
+              if (perm === "granted") {
+                state.notificationsEnabled = true;
+                persistState();
+                sendBrowserNotification("Primeiro Passo", "Avisos ativados neste aparelho!");
+                showToast("Avisos do navegador ativados!");
+              } else {
+                state.notificationsEnabled = false;
+                persistState();
+                showToast(perm === "denied"
+                  ? "Permissão negada. Libere nas configurações do navegador."
+                  : "Permissão não concedida.");
+              }
+              render();
+            });
+          } else if (action === "disable-notifications") {
+            state.notificationsEnabled = false;
+            persistState();
+            render();
+            showToast("Avisos do navegador desativados.");
+          } else if (action === "toggle-weekly-reminder") {
+            const wr = state.weeklyPortalReminder;
+            wr.enabled = !wr.enabled;
+            if (wr.enabled) {
+              wr.enabledSince = toDateKey(new Date());
+              wr.dismissedDate = "";
+              showToast("Lembrete semanal ativado!");
+            } else {
+              showToast("Lembrete semanal desativado.");
+            }
+            persistState();
+            render();
+          }
+          return;
+        }
+
+        const dismissBtn = e.target.closest("[data-dismiss-notice]");
+        if (dismissBtn) {
+          const key = dismissBtn.getAttribute("data-dismiss-notice");
+          if (key && key.startsWith("weekly_")) {
+            state.weeklyPortalReminder.dismissedDate = key.replace("weekly_", "");
+          } else if (key) {
+            state.dismissedNotices[key] = true;
+          }
+          persistState();
+          render();
+          showToast("Aviso marcado como visto.");
+          return;
+        }
+
+        const removeCourseBtn = e.target.closest("[data-remove-course]");
+        if (removeCourseBtn) {
+          const cid = removeCourseBtn.getAttribute("data-remove-course");
+          state.resume.courses = (state.resume.courses || []).filter((c) => c.id !== cid);
+          persistState();
+          render();
+          showToast("Curso removido.");
+          return;
+        }
+
+        const presetBtn = e.target.closest("[data-course-inst-preset]");
+        if (presetBtn) {
+          const cid = presetBtn.getAttribute("data-course-id");
+          const inst = presetBtn.getAttribute("data-course-inst-preset");
+          const course = (state.resume.courses || []).find((c) => c.id === cid);
+          if (course) {
+            course.institution = inst;
+            persistState();
+            render();
+          }
+          return;
+        }
+
+        const otherInstBtn = e.target.closest("[data-course-inst-other]");
+        if (otherInstBtn) {
+          const cid = otherInstBtn.getAttribute("data-course-inst-other");
+          const course = (state.resume.courses || []).find((c) => c.id === cid);
+          if (course) {
+            if (CATALOG.courseInstitutionSuggestions.includes(course.institution.trim())) {
+              course.institution = "";
+            }
+            persistState();
+            render();
+            const inp = document.getElementById("c-inst-" + cid);
+            if (inp) inp.focus();
           }
           return;
         }
@@ -2283,6 +3182,49 @@
           return;
         }
 
+        const toggleSched = e.target.closest("[data-toggle-app-schedule]");
+        if (toggleSched) {
+          const id = toggleSched.getAttribute("data-toggle-app-schedule");
+          ui.editingAppScheduleId = ui.editingAppScheduleId === id ? null : id;
+          render();
+          return;
+        }
+
+        const clearSched = e.target.closest("[data-clear-app-schedule]");
+        if (clearSched) {
+          const id = clearSched.getAttribute("data-clear-app-schedule");
+          const app = state.applications.find((a) => a.id === id);
+          if (app) {
+            app.interviewDate = "";
+            app.interviewTime = "";
+            app.reminderOffset = "none";
+            ui.editingAppScheduleId = null;
+            persistState();
+            render();
+            showToast("Data da entrevista removida.");
+          }
+          return;
+        }
+
+        const saveSched = e.target.closest("[data-save-app-schedule]");
+        if (saveSched) {
+          const id = saveSched.getAttribute("data-save-app-schedule");
+          const app = state.applications.find((a) => a.id === id);
+          if (app) {
+            const dateInp = document.querySelector(`[data-app-sched-date="${id}"]`);
+            const timeInp = document.querySelector(`[data-app-sched-time="${id}"]`);
+            const remSel = document.querySelector(`[data-app-sched-rem="${id}"]`);
+            app.interviewDate = dateInp ? String(dateInp.value || "") : "";
+            app.interviewTime = timeInp ? String(timeInp.value || "") : "";
+            app.reminderOffset = app.interviewDate && remSel ? String(remSel.value || "1d") : "none";
+            ui.editingAppScheduleId = null;
+            persistState();
+            render();
+            showToast(app.interviewDate ? "Data e lembrete salvos!" : "Informe a data da entrevista para ativar o lembrete.");
+          }
+          return;
+        }
+
         const cycleApp = e.target.closest("[data-cycle-app]");
         if (cycleApp) {
           const id = cycleApp.getAttribute("data-cycle-app");
@@ -2293,7 +3235,24 @@
             app.status = next.id;
             persistState();
             render();
-            showToast("Status: " + next.label);
+
+            if (next.id === "ENTREVISTA") {
+              showToast("Entrevista marcada em " + app.company + "! Revise suas respostas.");
+              sendBrowserNotification(
+                "Entrevista: " + app.roleTitle,
+                "Sua candidatura em " + app.company + " avançou para Entrevista."
+              );
+            } else if (next.id === "CONCLUIDO") {
+              showToast("Retorno recebido em " + app.company + "!");
+              sendBrowserNotification(
+                "Retorno recebido: " + app.roleTitle,
+                "Você marcou um retorno recebido para a vaga em " + app.company + "."
+              );
+            } else if (next.id === "APROVADO") {
+              showToast("Parabéns pela aprovação em " + app.company + "! Sucesso nesse novo passo.");
+            } else {
+              showToast("Status: " + next.label);
+            }
           }
           return;
         }
@@ -2302,6 +3261,7 @@
         if (delApp) {
           const id = delApp.getAttribute("data-delete-app");
           state.applications = state.applications.filter((a) => a.id !== id);
+          if (ui.editingAppScheduleId === id) ui.editingAppScheduleId = null;
           persistState();
           render();
           showToast("Candidatura removida.");
@@ -2344,6 +3304,27 @@
       });
 
       document.addEventListener("input", (e) => {
+        const courseField = e.target.getAttribute && e.target.getAttribute("data-course-field");
+        if (courseField) {
+          const cid = e.target.getAttribute("data-course-id");
+          const course = (state.resume.courses || []).find((c) => c.id === cid);
+          if (course) {
+            if (courseField === "hours") {
+              const cleaned = String(e.target.value || "").replace(/\D/g, "").replace(/^0+/, "");
+              if (e.target.value !== cleaned) e.target.value = cleaned;
+              course.hours = cleaned;
+            } else {
+              course[courseField] = e.target.value;
+            }
+            persistState();
+            const warnEl = document.getElementById("course-warn-" + cid);
+            if (warnEl) {
+              warnEl.classList.toggle("hidden", !courseNeedsGentleWarning(course));
+            }
+          }
+          return;
+        }
+
         const field = e.target.getAttribute && e.target.getAttribute("data-resume-field");
         if (field) {
           state.resume[field] = e.target.value;
@@ -2363,6 +3344,22 @@
         if (chkKey) {
           state.checklist[chkKey] = Boolean(e.target.checked);
           persistState();
+          return;
+        }
+        const weeklyField = e.target.getAttribute && e.target.getAttribute("data-weekly-field");
+        if (weeklyField) {
+          if (weeklyField === "weekday") {
+            const num = Number(e.target.value);
+            if (Number.isInteger(num) && num >= 0 && num <= 6) {
+              state.weeklyPortalReminder.weekday = num;
+            }
+          } else if (weeklyField === "time") {
+            if (/^\d{2}:\d{2}$/.test(String(e.target.value || ""))) {
+              state.weeklyPortalReminder.time = e.target.value;
+            }
+          }
+          persistState();
+          render();
         }
       });
 
@@ -2373,6 +3370,14 @@
       });
 
       render();
+      window.setInterval(() => {
+        const due = checkAndDispatchDueNotifications();
+        renderNav(due.length);
+        if (ui.activeTab === "home") {
+          const root = document.getElementById("app-root");
+          if (root) root.innerHTML = renderHome(due);
+        }
+      }, 60000);
     })();
   </script>
 </body>
