@@ -85,6 +85,7 @@
       --paper-section-title: #1d3557;
       --paper-divider: #cbd5e0;
       --focus-ring: #0b6e4f;
+      --nav-badge-bg: #9a5b08;
       --nav-badge-text: #ffffff;
       --radius-sm: 10px;
       --radius-md: 16px;
@@ -148,6 +149,7 @@
       --paper-section-title: #1d3557;
       --paper-divider: #cbd5e0;
       --focus-ring: #75e0b4;
+      --nav-badge-bg: #f6be6a;
       --nav-badge-text: #241500;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
@@ -317,7 +319,7 @@
       height: 18px;
       padding: 0 5px;
       border-radius: 999px;
-      background: var(--tertiary);
+      background: var(--nav-badge-bg);
       color: var(--nav-badge-text);
       font-size: 11px;
       font-weight: 800;
@@ -664,18 +666,23 @@
       color: var(--text-muted);
       min-width: 44px;
       min-height: 44px;
+      padding: 0 10px;
       border-radius: 10px;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .btn-danger-icon:hover {
       background: var(--danger-bg);
       color: var(--danger-text);
+      border-color: var(--danger-bg);
     }
 
     .btn-block {
@@ -1288,7 +1295,8 @@
           "Sebrae",
           "SENAI",
           "CIEE",
-          "Google"
+          "Google",
+          "Microsoft"
         ],
         objectiveTemplates: [
           {
@@ -1426,13 +1434,7 @@
             isCourses: true
           }
         ],
-        alertPortals: [
-          { name: "CIEE", desc: "Alertas por perfil de Estágio e Jovem Aprendiz.", url: "https://portal.ciee.org.br/" },
-          { name: "Nube", desc: "Vagas por e-mail conforme sua escolaridade.", url: "https://www.nube.com.br/" },
-          { name: "Gupy", desc: "Notificações gratuitas pelo app ou e-mail.", url: "https://portal.gupy.io/" },
-          { name: "Vagas.com", desc: "Alertas diários para vagas sem experiência.", url: "https://www.vagas.com.br/" },
-          { name: "InfoJobs", desc: "Avisos por área e cidade na sua conta gratuita.", url: "https://www.infojobs.com.br/" }
-        ],
+        alertPortalNames: ["CIEE", "Nube", "Gupy", "Vagas.com", "InfoJobs"],
         programGuides: [
           {
             title: "Jovem Aprendiz",
@@ -1605,12 +1607,13 @@
       function sanitizeCourse(raw) {
         const obj = raw && typeof raw === "object" ? raw : {};
         const hoursNum = parseCourseHours(obj.hours);
+        const yearDigits = String(obj.year || "").replace(/\D/g, "").slice(0, 4);
         return {
           id: typeof obj.id === "string" && obj.id ? obj.id : createCourseId(),
           name: String(obj.name || "").slice(0, 120),
           institution: String(obj.institution || "").slice(0, 80),
           hours: hoursNum >= 1 ? String(hoursNum) : "",
-          year: String(obj.year || "").slice(0, 12)
+          year: yearDigits
         };
       }
 
@@ -1628,11 +1631,28 @@
         return "";
       }
 
+      function normalizeInterviewAt(raw) {
+        if (!raw || typeof raw !== "object") return "";
+        const dt = String(raw.interviewAt || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dt)) return dt;
+        const d = String(raw.interviewDate || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+          const t = /^\d{2}:\d{2}$/.test(String(raw.interviewTime || "").trim())
+            ? String(raw.interviewTime).trim()
+            : "09:00";
+          return d + "T" + t;
+        }
+        return "";
+      }
+
       function sanitizeApplication(raw) {
         const obj = raw && typeof raw === "object" ? raw : {};
         const validStatus = CATALOG.statusOrder.some((s) => s.id === obj.status) ? obj.status : "ENVIADO";
         const validProgram = CATALOG.programTypes.some((t) => t.id === obj.programType) ? obj.programType : "JOVEM_APRENDIZ";
-        const validOffset = obj.reminderOffset === "1d" || obj.reminderOffset === "1h" ? obj.reminderOffset : "none";
+        const interviewAt = normalizeInterviewAt(obj);
+        const validOffset = interviewAt && (obj.reminderOffset === "1d" || obj.reminderOffset === "1h")
+          ? obj.reminderOffset
+          : "none";
         return {
           id: typeof obj.id === "string" && obj.id ? obj.id : "app_" + Date.now(),
           company: String(obj.company || "").slice(0, 100),
@@ -1641,8 +1661,7 @@
           platform: String(obj.platform || "").slice(0, 80),
           status: validStatus,
           notes: String(obj.notes || "").slice(0, 500),
-          interviewDate: /^\d{4}-\d{2}-\d{2}$/.test(String(obj.interviewDate || "")) ? String(obj.interviewDate) : "",
-          interviewTime: /^\d{2}:\d{2}$/.test(String(obj.interviewTime || "")) ? String(obj.interviewTime) : "",
+          interviewAt,
           reminderOffset: validOffset
         };
       }
@@ -1882,10 +1901,22 @@
         return new Date(parts[0], parts[1] - 1, parts[2], hh, mm, 0, 0);
       }
 
+      function parseInterviewDateTime(dtStr) {
+        const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(String(dtStr || "").trim());
+        if (!match) return null;
+        return parseLocalDateTime(match[1], match[2]);
+      }
+
       function formatDateBr(dateStr) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return "";
         const p = dateStr.split("-");
         return p[2] + "/" + p[1] + "/" + p[0];
+      }
+
+      function formatInterviewDateTimeBr(dtStr) {
+        const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(String(dtStr || "").trim());
+        if (!match) return "";
+        return formatDateBr(match[1]) + " às " + match[2];
       }
 
       function getDueNotices(nowDate) {
@@ -1896,19 +1927,19 @@
 
         // 1) Application interview reminders
         state.applications.forEach((app) => {
-          if (!app.interviewDate || app.reminderOffset === "none") return;
-          const interviewDt = parseLocalDateTime(app.interviewDate, app.interviewTime || "09:00");
+          if (!app.interviewAt || app.reminderOffset === "none") return;
+          const interviewDt = parseInterviewDateTime(app.interviewAt);
           if (!interviewDt) return;
           const offsetMs = app.reminderOffset === "1h" ? 3600 * 1000 : 24 * 3600 * 1000;
           const triggerMs = interviewDt.getTime() - offsetMs;
           if (triggerMs > todayEnd) return;
 
-          const noticeKey = "app_" + app.id + "_" + app.interviewDate + "_" + (app.interviewTime || "09:00") + "_" + app.reminderOffset;
+          const noticeKey = "app_" + app.id + "_" + app.interviewAt + "_" + app.reminderOffset;
           if (state.dismissedNotices && state.dismissedNotices[noticeKey]) return;
 
           const isOverdue = triggerMs <= nowMs;
           const offsetLabel = app.reminderOffset === "1h" ? "1 hora antes" : "1 dia antes";
-          const whenText = formatDateBr(app.interviewDate) + " às " + (app.interviewTime || "09:00");
+          const whenText = formatInterviewDateTimeBr(app.interviewAt);
           notices.push({
             kind: "app",
             key: noticeKey,
@@ -1952,26 +1983,19 @@
       function checkAndDispatchDueNotifications() {
         const notices = getDueNotices(new Date());
         let changed = false;
-        if (isBrowserNotificationsActive()) {
-          notices.forEach((n) => {
-            if (!n.isOverdue) return;
-            if (n.kind === "app") {
-              if (!state.notifiedNotices[n.key]) {
-                if (sendBrowserNotification(n.title, n.subtitle)) {
-                  state.notifiedNotices[n.key] = true;
-                  changed = true;
-                }
+        notices.forEach((n) => {
+          if (!n.isOverdue) return;
+          if (state.notifiedNotices && state.notifiedNotices[n.key]) return;
+          if (isBrowserNotificationsActive()) {
+            if (sendBrowserNotification(n.title, n.subtitle)) {
+              state.notifiedNotices[n.key] = true;
+              if (n.kind === "weekly") {
+                state.weeklyPortalReminder.notifiedDate = n.occKey;
               }
-            } else if (n.kind === "weekly") {
-              if (state.weeklyPortalReminder.notifiedDate !== n.occKey) {
-                if (sendBrowserNotification(n.title, n.subtitle)) {
-                  state.weeklyPortalReminder.notifiedDate = n.occKey;
-                  changed = true;
-                }
-              }
+              changed = true;
             }
-          });
-        }
+          }
+        });
         if (changed) persistState();
         return notices;
       }
@@ -2056,8 +2080,8 @@
           const id = btn.getAttribute("data-tab");
           const item = NAV_ITEMS.find((n) => n.id === id);
           if (!item) return;
-          const badgeHtml = id === "home" && dueCount > 0
-            ? `<span class="nav-badge" aria-label="${dueCount} avisos de hoje">${dueCount}</span>`
+          const badgeHtml = id === "opportunities" && dueCount > 0
+            ? `<span class="nav-badge" aria-label="${dueCount} avisos pendentes">${dueCount}</span>`
             : "";
           btn.innerHTML = item.icon + "<span>" + item.label + "</span>" + badgeHtml;
           btn.classList.toggle("active", ui.activeTab === id);
@@ -2204,8 +2228,6 @@
 
       function renderCourseEditorItem(c, index) {
         const instTrim = String(c.institution || "").trim();
-        const isPreset = CATALOG.courseInstitutionSuggestions.includes(instTrim);
-        const isOtherSelected = Boolean(instTrim) && !isPreset;
         const showGentle = courseNeedsGentleWarning(c);
 
         return `
@@ -2214,6 +2236,7 @@
               <strong style="font-size:14px;color:var(--primary);">Curso ${index + 1}</strong>
               <button class="btn-danger-icon" type="button" data-remove-course="${esc(c.id)}" aria-label="Remover curso ${index + 1}">
                 ${ICONS.trash}
+                <span>Remover</span>
               </button>
             </div>
             <div class="field">
@@ -2226,9 +2249,8 @@
                 ${CATALOG.courseInstitutionSuggestions.map((inst) => `
                   <button class="chip ${instTrim === inst ? "selected" : ""}" type="button" data-course-inst-preset="${esc(inst)}" data-course-id="${esc(c.id)}">${esc(inst)}</button>
                 `).join("")}
-                <button class="chip ${isOtherSelected ? "selected" : ""}" type="button" data-course-inst-other="${esc(c.id)}">Outra</button>
               </div>
-              <input id="c-inst-${esc(c.id)}" class="input" data-course-id="${esc(c.id)}" data-course-field="institution" maxlength="80" value="${esc(c.institution)}" placeholder="Ex: Fundação Bradesco, Senac..." required />
+              <input id="c-inst-${esc(c.id)}" class="input" list="course-institutions-list" data-course-id="${esc(c.id)}" data-course-field="institution" maxlength="80" value="${esc(c.institution)}" placeholder="Ex: Fundação Bradesco, Senac, Microsoft..." required />
             </div>
             <div class="grid-2 responsive-stack" style="margin-bottom:0;">
               <div class="field" style="margin-bottom:0;">
@@ -2237,7 +2259,7 @@
               </div>
               <div class="field" style="margin-bottom:0;">
                 <label for="c-year-${esc(c.id)}">Ano de conclusão (opcional)</label>
-                <input id="c-year-${esc(c.id)}" class="input" inputmode="numeric" maxlength="12" data-course-id="${esc(c.id)}" data-course-field="year" value="${esc(c.year)}" placeholder="Ex: 2025" />
+                <input id="c-year-${esc(c.id)}" class="input" type="text" inputmode="numeric" maxlength="4" pattern="\\d{4}" data-course-id="${esc(c.id)}" data-course-field="year" value="${esc(c.year)}" placeholder="Ex: 2025" />
               </div>
             </div>
             <div id="course-warn-${esc(c.id)}" class="course-gentle-warn ${showGentle ? "" : "hidden"}">
@@ -2354,6 +2376,10 @@
               <p class="section-desc">
                 Cursos Complementares (${courses.length}/${MAX_COURSES}): informe nome, quem emitiu o certificado e carga horária.
               </p>
+
+              <datalist id="course-institutions-list">
+                ${CATALOG.courseInstitutionSuggestions.map((inst) => `<option value="${esc(inst)}"></option>`).join("")}
+              </datalist>
 
               ${courses.length === 0 ? `
                 <div class="card-soft" style="margin-bottom:12px;">
@@ -2551,17 +2577,17 @@
           <div class="card">
             <h3 style="margin:0 0 6px;font-size:16px;color:var(--primary);">Receba vagas novas por e-mail ou app</h3>
             <p class="section-desc" style="margin-bottom:12px;">
-              Como este site roda direto no seu aparelho sem servidor, ele não consulta vagas sozinho. Mas os principais portais do Brasil oferecem <strong>alertas gratuitos de vagas</strong> por e-mail ou aplicativo:
+              Como este site roda direto no seu aparelho sem servidor, ele não consulta vagas sozinho. Mas <strong>CIEE, Nube, Gupy, Vagas.com e InfoJobs</strong> permitem criar alertas gratuitos por e-mail ou aplicativo:
             </p>
-            ${CATALOG.alertPortals.map((ap) => `
+            ${CATALOG.alertPortalNames.map((name) => CATALOG.portals.find((p) => p.name === name)).filter(Boolean).map((ap) => `
               <div class="card-soft" style="margin-bottom:10px;padding:12px 14px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                   <div style="min-width:160px;flex:1;">
                     <strong style="font-size:14.5px;display:block;">${esc(ap.name)}</strong>
-                    <span style="font-size:12.5px;color:var(--text-muted);">${esc(ap.desc)}</span>
+                    <span style="font-size:12.5px;color:var(--text-muted);">${esc(ap.alertTip || ap.description)}</span>
                   </div>
                   <a class="btn btn-outline btn-sm" href="${esc(ap.url)}" target="_blank" rel="noopener noreferrer">
-                    <span>Criar alerta</span>
+                    <span>Abrir ${esc(ap.name)}</span>
                     ${ICONS.external}
                   </a>
                 </div>
@@ -2686,9 +2712,9 @@
                     </button>
                   </div>
 
-                  ${app.interviewDate ? `
+                  ${app.interviewAt ? `
                     <div class="card-soft" style="padding:10px 12px;margin-bottom:10px;font-size:13px;">
-                      <strong>Entrevista:</strong> ${esc(formatDateBr(app.interviewDate))}${app.interviewTime ? ` às ${esc(app.interviewTime)}` : ""}
+                      <strong>Entrevista:</strong> ${esc(formatInterviewDateTimeBr(app.interviewAt))}
                       <span style="color:var(--text-muted);"> • ${esc(reminderLabel)}</span>
                     </div>
                   ` : ""}
@@ -2696,32 +2722,26 @@
                   ${app.notes ? `<p class="section-desc" style="margin:0 0 10px;">${esc(app.notes)}</p>` : ""}
 
                   <button class="btn btn-subtle btn-sm" type="button" data-toggle-app-schedule="${esc(app.id)}">
-                    ${isEditingSchedule ? "Fechar data e lembrete" : (app.interviewDate ? "Editar data e lembrete" : "Informar data da entrevista e lembrete")}
+                    ${isEditingSchedule ? "Fechar edição" : "Editar entrevista e lembrete"}
                   </button>
 
                   ${isEditingSchedule ? `
                     <div class="accordion-body">
-                      <div class="grid-2 responsive-stack">
-                        <div class="field" style="margin-bottom:0;">
-                          <label for="sched-date-${esc(app.id)}">Data da entrevista</label>
-                          <input id="sched-date-${esc(app.id)}" class="input" type="date" data-app-sched-date="${esc(app.id)}" value="${esc(app.interviewDate || "")}" />
-                        </div>
-                        <div class="field" style="margin-bottom:0;">
-                          <label for="sched-time-${esc(app.id)}">Hora</label>
-                          <input id="sched-time-${esc(app.id)}" class="input" type="time" data-app-sched-time="${esc(app.id)}" value="${esc(app.interviewTime || "")}" />
-                        </div>
+                      <div class="field">
+                        <label for="sched-at-${esc(app.id)}">Data e hora da entrevista (opcional)</label>
+                        <input id="sched-at-${esc(app.id)}" class="input" type="datetime-local" data-app-sched-at="${esc(app.id)}" value="${esc(app.interviewAt || "")}" />
                       </div>
-                      <div class="field" style="margin-top:10px;">
+                      <div class="field">
                         <label for="sched-rem-${esc(app.id)}">Lembrete</label>
                         <select id="sched-rem-${esc(app.id)}" class="select" data-app-sched-rem="${esc(app.id)}">
-                          <option value="none" ${app.reminderOffset === "none" ? "selected" : ""}>Sem lembrete</option>
+                          <option value="none" ${app.reminderOffset === "none" ? "selected" : ""}>Nenhum</option>
                           <option value="1d" ${app.reminderOffset === "1d" ? "selected" : ""}>1 dia antes</option>
                           <option value="1h" ${app.reminderOffset === "1h" ? "selected" : ""}>1 hora antes</option>
                         </select>
                       </div>
                       <div class="btn-row">
                         <button class="btn btn-subtle btn-sm" type="button" data-clear-app-schedule="${esc(app.id)}">Limpar data</button>
-                        <button class="btn btn-primary btn-sm" type="button" data-save-app-schedule="${esc(app.id)}">Salvar lembrete</button>
+                        <button class="btn btn-primary btn-sm" type="button" data-save-app-schedule="${esc(app.id)}">Salvar</button>
                       </div>
                     </div>
                   ` : ""}
@@ -2857,20 +2877,14 @@
                 <label for="m-platform">Portal (CIEE, Nube, Gupy...)</label>
                 <input id="m-platform" name="platform" class="input" maxlength="80" value="CIEE" />
               </div>
-              <div class="grid-2 responsive-stack">
-                <div class="field" style="margin-bottom:0;">
-                  <label for="m-int-date">Data da entrevista (opcional)</label>
-                  <input id="m-int-date" name="interviewDate" class="input" type="date" />
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label for="m-int-time">Hora (opcional)</label>
-                  <input id="m-int-time" name="interviewTime" class="input" type="time" />
-                </div>
+              <div class="field">
+                <label for="m-int-at">Data e hora da entrevista (opcional)</label>
+                <input id="m-int-at" name="interviewAt" class="input" type="datetime-local" />
               </div>
-              <div class="field" style="margin-top:12px;">
+              <div class="field">
                 <label for="m-reminder">Lembrete da entrevista</label>
                 <select id="m-reminder" name="reminderOffset" class="select">
-                  <option value="none">Sem lembrete</option>
+                  <option value="none">Nenhum</option>
                   <option value="1d" selected>1 dia antes</option>
                   <option value="1h">1 hora antes</option>
                 </select>
@@ -2894,9 +2908,8 @@
           const company = String(fd.get("company") || "").trim();
           const roleTitle = String(fd.get("roleTitle") || "").trim();
           if (!company || !roleTitle) return;
-          const interviewDate = String(fd.get("interviewDate") || "").trim();
-          const interviewTime = String(fd.get("interviewTime") || "").trim();
-          const reminderOffset = interviewDate ? String(fd.get("reminderOffset") || "1d") : "none";
+          const interviewAt = String(fd.get("interviewAt") || "").trim();
+          const reminderOffset = interviewAt ? String(fd.get("reminderOffset") || "none") : "none";
 
           state.applications.unshift(sanitizeApplication({
             id: "app_" + Date.now(),
@@ -2904,10 +2917,9 @@
             roleTitle,
             programType: String(fd.get("programType") || "JOVEM_APRENDIZ"),
             platform: String(fd.get("platform") || "").trim(),
-            status: interviewDate ? "ENTREVISTA" : "ENVIADO",
+            status: interviewAt ? "ENTREVISTA" : "ENVIADO",
             notes: String(fd.get("notes") || "").trim(),
-            interviewDate,
-            interviewTime,
+            interviewAt,
             reminderOffset
           }));
           persistState();
@@ -3089,23 +3101,16 @@
           if (course) {
             course.institution = inst;
             persistState();
-            render();
-          }
-          return;
-        }
-
-        const otherInstBtn = e.target.closest("[data-course-inst-other]");
-        if (otherInstBtn) {
-          const cid = otherInstBtn.getAttribute("data-course-inst-other");
-          const course = (state.resume.courses || []).find((c) => c.id === cid);
-          if (course) {
-            if (CATALOG.courseInstitutionSuggestions.includes(course.institution.trim())) {
-              course.institution = "";
-            }
-            persistState();
-            render();
             const inp = document.getElementById("c-inst-" + cid);
-            if (inp) inp.focus();
+            if (inp) inp.value = inst;
+            const card = presetBtn.closest(".course-item");
+            if (card) {
+              card.querySelectorAll("[data-course-inst-preset]").forEach((btn) => {
+                btn.classList.toggle("selected", btn.getAttribute("data-course-inst-preset") === inst);
+              });
+            }
+            const warnEl = document.getElementById("course-warn-" + cid);
+            if (warnEl) warnEl.classList.toggle("hidden", !courseNeedsGentleWarning(course));
           }
           return;
         }
@@ -3195,8 +3200,7 @@
           const id = clearSched.getAttribute("data-clear-app-schedule");
           const app = state.applications.find((a) => a.id === id);
           if (app) {
-            app.interviewDate = "";
-            app.interviewTime = "";
+            app.interviewAt = "";
             app.reminderOffset = "none";
             ui.editingAppScheduleId = null;
             persistState();
@@ -3211,16 +3215,15 @@
           const id = saveSched.getAttribute("data-save-app-schedule");
           const app = state.applications.find((a) => a.id === id);
           if (app) {
-            const dateInp = document.querySelector(`[data-app-sched-date="${id}"]`);
-            const timeInp = document.querySelector(`[data-app-sched-time="${id}"]`);
+            const atInp = document.querySelector(`[data-app-sched-at="${id}"]`);
             const remSel = document.querySelector(`[data-app-sched-rem="${id}"]`);
-            app.interviewDate = dateInp ? String(dateInp.value || "") : "";
-            app.interviewTime = timeInp ? String(timeInp.value || "") : "";
-            app.reminderOffset = app.interviewDate && remSel ? String(remSel.value || "1d") : "none";
+            const val = atInp ? String(atInp.value || "").trim() : "";
+            app.interviewAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(val) ? val : "";
+            app.reminderOffset = app.interviewAt && remSel ? String(remSel.value || "none") : "none";
             ui.editingAppScheduleId = null;
             persistState();
             render();
-            showToast(app.interviewDate ? "Data e lembrete salvos!" : "Informe a data da entrevista para ativar o lembrete.");
+            showToast(app.interviewAt ? "Data e lembrete salvos!" : "Informe data e hora da entrevista para ativar o lembrete.");
           }
           return;
         }
@@ -3237,21 +3240,21 @@
             render();
 
             if (next.id === "ENTREVISTA") {
-              showToast("Entrevista marcada em " + app.company + "! Revise suas respostas.");
-              sendBrowserNotification(
-                "Entrevista: " + app.roleTitle,
-                "Sua candidatura em " + app.company + " avançou para Entrevista."
-              );
+              const msg = "Entrevista marcada em " + app.company + "! Revise suas respostas.";
+              showToast(msg);
+              sendBrowserNotification("Entrevista: " + app.roleTitle, msg);
             } else if (next.id === "CONCLUIDO") {
-              showToast("Retorno recebido em " + app.company + "!");
-              sendBrowserNotification(
-                "Retorno recebido: " + app.roleTitle,
-                "Você marcou um retorno recebido para a vaga em " + app.company + "."
-              );
+              const msg = "Retorno recebido em " + app.company + "!";
+              showToast(msg);
+              sendBrowserNotification("Retorno recebido: " + app.roleTitle, msg);
             } else if (next.id === "APROVADO") {
-              showToast("Parabéns pela aprovação em " + app.company + "! Sucesso nesse novo passo.");
+              const msg = "Parabéns pela aprovação em " + app.company + "! Sucesso nesse novo passo.";
+              showToast(msg);
+              sendBrowserNotification("Aprovado(a): " + app.roleTitle, msg);
             } else {
+              const msg = app.roleTitle + " em " + app.company + ": " + next.label;
               showToast("Status: " + next.label);
+              sendBrowserNotification("Candidatura atualizada", msg);
             }
           }
           return;
@@ -3313,8 +3316,21 @@
               const cleaned = String(e.target.value || "").replace(/\D/g, "").replace(/^0+/, "");
               if (e.target.value !== cleaned) e.target.value = cleaned;
               course.hours = cleaned;
+            } else if (courseField === "year") {
+              const cleaned = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
+              if (e.target.value !== cleaned) e.target.value = cleaned;
+              course.year = cleaned;
             } else {
               course[courseField] = e.target.value;
+              if (courseField === "institution") {
+                const instTrim = String(e.target.value || "").trim();
+                const card = e.target.closest(".course-item");
+                if (card) {
+                  card.querySelectorAll("[data-course-inst-preset]").forEach((btn) => {
+                    btn.classList.toggle("selected", btn.getAttribute("data-course-inst-preset") === instTrim);
+                  });
+                }
+              }
             }
             persistState();
             const warnEl = document.getElementById("course-warn-" + cid);
@@ -3358,6 +3374,10 @@
               state.weeklyPortalReminder.time = e.target.value;
             }
           }
+          const todayKey = toDateKey(new Date());
+          state.weeklyPortalReminder.dismissedDate = "";
+          state.weeklyPortalReminder.notifiedDate = "";
+          if (state.notifiedNotices) delete state.notifiedNotices["weekly_" + todayKey];
           persistState();
           render();
         }
@@ -3373,9 +3393,12 @@
       window.setInterval(() => {
         const due = checkAndDispatchDueNotifications();
         renderNav(due.length);
+        const root = document.getElementById("app-root");
+        if (!root) return;
         if (ui.activeTab === "home") {
-          const root = document.getElementById("app-root");
-          if (root) root.innerHTML = renderHome(due);
+          root.innerHTML = renderHome(due);
+        } else if (ui.activeTab === "opportunities" && ui.oppsSubTab === "notices" && !root.contains(document.activeElement)) {
+          root.innerHTML = renderOpportunities(due);
         }
       }, 60000);
     })();
